@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-18T11:07:09.314Z",
-  "activeTab": "history",
+  "updatedAt": "2026-12-19T13:26:53.641Z",
+  "activeTab": "A",
   "bodyweight": "69.55",
   "note": "",
   "recoveryMode": false,
@@ -11,131 +11,20 @@
     "b3": "9 кг",
     "b4": "9",
     "b5": "9 кг",
-    "b6": "2 × 9 кг",
-    "a2": "14",
-    "a3": "20",
-    "a4": "11"
+    "b6": "2 × 9 кг"
   },
-  "completed": {},
-  "setsProgress": {},
+  "completed": {
+    "A_a1": false
+  },
+  "setsProgress": {
+    "A_a1": [
+      false,
+      false,
+      false,
+      false
+    ]
+  },
   "history": [
-    {
-      "id": 1797586091340,
-      "workoutType": "A",
-      "isRecovery": true,
-      "modeLabel": "Восстановительная",
-      "isoDate": "2026-12-18",
-      "date": "18.12.2026",
-      "time": "17:28",
-      "durationSec": 5343,
-      "duration": "1 ч 29 мин 03 сек",
-      "bodyweight": "69.40",
-      "note": "Проспал до обеда, и делал после завтрака",
-      "doneCount": 10,
-      "totalCount": 10,
-      "exercises": [
-        {
-          "id": "warm1",
-          "name": "Разминка (суставная / лёгкая активность)",
-          "weight": "—",
-          "weightNum": null,
-          "dual": false,
-          "done": true,
-          "setCount": 0,
-          "doneSets": 0
-        },
-        {
-          "id": "a1",
-          "name": "Подтягивания + негативы",
-          "weight": "Свой вес",
-          "weightNum": null,
-          "dual": false,
-          "done": true,
-          "setCount": 4,
-          "doneSets": 4
-        },
-        {
-          "id": "a2",
-          "name": "Тяга гантели (упор в стул)",
-          "weight": "14 кг",
-          "weightNum": 14,
-          "dual": false,
-          "done": true,
-          "setCount": 4,
-          "doneSets": 4
-        },
-        {
-          "id": "a3",
-          "name": "Ягодичный мостик",
-          "weight": "20 кг",
-          "weightNum": 20,
-          "dual": false,
-          "done": true,
-          "setCount": 4,
-          "doneSets": 4
-        },
-        {
-          "id": "a4",
-          "name": "Бицепс сидя (локоть в бедро)",
-          "weight": "11 кг",
-          "weightNum": 11,
-          "dual": false,
-          "done": true,
-          "setCount": 3,
-          "doneSets": 3
-        },
-        {
-          "id": "pos1",
-          "name": "Кошка-корова",
-          "weight": "—",
-          "weightNum": null,
-          "dual": false,
-          "done": true,
-          "setCount": 0,
-          "doneSets": 0
-        },
-        {
-          "id": "pos2",
-          "name": "Вакуум живота",
-          "weight": "—",
-          "weightNum": null,
-          "dual": false,
-          "done": true,
-          "setCount": 3,
-          "doneSets": 3
-        },
-        {
-          "id": "pos3",
-          "name": "Планка на прямых ногах",
-          "weight": "—",
-          "weightNum": null,
-          "dual": false,
-          "done": true,
-          "setCount": 3,
-          "doneSets": 3
-        },
-        {
-          "id": "pos4",
-          "name": "Растяжка паха стоя",
-          "weight": "—",
-          "weightNum": null,
-          "dual": false,
-          "done": true,
-          "setCount": 2,
-          "doneSets": 2
-        },
-        {
-          "id": "cool1",
-          "name": "Заминка: дорожка 10 мин",
-          "weight": "10 мин",
-          "weightNum": null,
-          "dual": false,
-          "done": true,
-          "setCount": 0,
-          "doneSets": 0
-        }
-      ]
-    },
     {
       "id": 1797418055639,
       "workoutType": "B",
