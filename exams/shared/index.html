@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>База вопросов и ответов</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #e5e7eb;
+            color: #1f2937;
+        }
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex: 1;
+            min-width: 220px;
+            flex-wrap: wrap;
+        }
+        .hub-link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            text-decoration: none;
+            padding: 7px 14px;
+            border: 2px solid #cbd5e1;
+            border-radius: 30px;
+            background: #f8fafc;
+            font-weight: 700;
+            font-size: 13px;
+            color: #0b3b5c;
+            white-space: nowrap;
+            transition: all 0.15s ease;
+        }
+        .hub-link-btn:hover {
+            background: #eff6ff;
+            border-color: #0b3b5c;
+        }
+        select.base-select {
+            padding: 8px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #0b3b5c;
+            background: #ffffff;
+            cursor: pointer;
+            max-width: 100%;
+            outline: none;
+        }
+        select.base-select:focus {
+            border-color: #0b3b5c;
+        }
+        .count-badge {
+            background: #e5e7eb;
+            color: #1f2937;
+            padding: 7px 14px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+        .controls-panel {
+            background: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 8px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .filter-btn {
+            padding: 6px 13px;
+            border: 1px solid #e2e8f0;
+            border-radius: 30px;
+            background: #ffffff;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            color: #0b3b5c;
+        }
+        .filter-btn:hover {
+            background: #f1f5f9;
+        }
+        .filter-btn.active {
+            background: #28a745;
+            color: #ffffff;
+            border-color: #28a745;
+        }
+        .section-dropdown select {
+            width: 100%;
+            max-width: 420px;
+            padding: 8px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 30px;
+            font-size: 13px;
+            background: #ffffff;
+            color: #1f2937;
+            outline: none;
+        }
+        .search-box input {
+            width: 100%;
+            padding: 10px 16px;
+            border: 1px solid #cbd5e1;
+            border-radius: 30px;
+            font-size: 14px;
+            outline: none;
+            background: #ffffff;
+        }
+        .search-box input:focus {
+            border-color: #0b3b5c;
+        }
+        .questions-wrapper {
+            padding: 14px 12px 32px;
+            min-height: calc(100vh - 120px);
+        }
+        .questions-list {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+        .question-item {
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 15px 18px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(0, 0, 0, 0.04);
+        }
+        .punkt {
+            color: #4b5563;
+            font-weight: 600;
+            font-size: 13px;
+            margin-bottom: 6px;
+            line-height: 1.4;
+        }
+        .source {
+            margin-left: 6px;
+            font-size: 11px;
+            color: #0b3b5c;
+            background: #eef2ff;
+            padding: 2px 8px;
+            border-radius: 12px;
+            display: inline-block;
+        }
+        .source.short-source {
+            cursor: pointer;
+            background: #f1f5f9;
+            color: #475569;
+        }
+        .source.short-source:hover {
+            background: #e2e8f0;
+        }
+        .question {
+            font-weight: 600;
+            font-size: 15px;
+            margin-bottom: 10px;
+            color: #111827;
+            line-height: 1.45;
+        }
+        .answers {
+            font-size: 14px;
+            line-height: 1.45;
+        }
+        .answer-correct {
+            color: #15803d;
+            margin-bottom: 4px;
+        }
+        .answer-wrong {
+            color: #b91c1c;
+            margin-bottom: 4px;
+        }
+        .no-results {
+            text-align: center;
+            color: #6b7280;
+            padding: 48px 16px;
+            font-size: 15px;
+            background: #ffffff;
+            border-radius: 14px;
+        }
+        .highlight {
+            background: #fde047;
+            padding: 0 2px;
+            border-radius: 3px;
+            font-weight: 600;
+            color: #111827;
+        }
+        .hidden {
+            display: none !important;
+        }
+        @media (max-width: 600px) {
+            .topbar {
+                padding: 8px 12px;
+            }
+            .hub-link-btn {
+                padding: 6px 11px;
+                font-size: 12px;
+            }
+            .controls-panel {
+                padding: 8px 12px;
+            }
+            .question-item {
+                padding: 12px 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-left">
+            <a class="hub-link-btn" href="../index.html" title="В хаб экзаменов">🧭 Хаб</a>
+            <select id="baseSelect" class="base-select" aria-label="Выбор базы">
+                <option value="">Загрузка баз...</option>
+            </select>
+        </div>
+        <div class="count-badge" id="questionCount">0 вопросов</div>
+    </header>
+
+    <div class="controls-panel">
+        <div class="filter-bar" id="filterBar"></div>
+        <div class="section-dropdown hidden" id="sectionDropdown">
+            <select id="sectionSelect" aria-label="Выбор раздела"></select>
+        </div>
+        <div class="search-box">
+            <input type="search" id="searchInput" placeholder="🔍 Найти вопрос по словам...">
+        </div>
+    </div>
+
+    <main class="questions-wrapper">
+        <div class="questions-list" id="questionsContainer"></div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

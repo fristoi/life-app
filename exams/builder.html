@@ -1,0 +1,1871 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Конструктор баз → exams-clean</title>
+    <script src="https://cdn.jsdelivr.net/npm/docx@8.5/build/index.umd.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f2f5;
+            padding: 10px;
+            color: #1f2937;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            padding: 14px;
+        }
+        .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 4px;
+        }
+        h1 { color: #1a237e; font-size: 20px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .btn-hub-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            background: #eff6ff;
+            color: #1a237e;
+            border: 1px solid #bfdbfe;
+            border-radius: 8px;
+            padding: 6px 11px;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+            transition: background 0.15s ease, border-color 0.15s ease;
+        }
+        .btn-hub-back:hover {
+            background: #dbeafe;
+            border-color: #93c5fd;
+        }
+        .subtitle { color: #64748b; margin-bottom: 10px; font-size: 12px; }
+        hr { margin: 16px 0; border: 0; border-top: 2px solid #e8eaf6; }
+
+        .upload-box {
+            border: 2px dashed #b0bec5; border-radius: 8px; padding: 10px 12px;
+            text-align: center; transition: all 0.2s; background: #fafafa; cursor: pointer;
+        }
+        .upload-box:hover { border-color: #42a5f5; background: #f5faff; }
+        .upload-box.dragover, .upload-box.loaded { border-color: #66bb6a; background: #f1f8e9; }
+        .upload-box input[type="file"] { display: none; }
+        .upload-box .icon { font-size: 22px; display: block; margin-bottom: 2px; }
+        .upload-box .title { font-weight: 600; font-size: 12px; color: #37474f; }
+        .upload-box .hint { font-size: 10px; color: #90a4ae; }
+        .upload-box .file-info { font-size: 11px; color: #2e7d32; font-weight: 500; margin-top: 4px; }
+        .upload-box .file-info .fname {
+            display: inline-block; background: #e8f5e9; padding: 2px 8px;
+            border-radius: 10px; margin: 2px; font-size: 10px;
+        }
+
+        .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 10px 0 12px; }
+        .stat-card {
+            background: #f8f9fa; border-radius: 6px; padding: 6px 10px;
+            text-align: center; border-left: 3px solid #42a5f5;
+        }
+        .stat-card .number { font-size: 18px; font-weight: 700; color: #1a237e; }
+        .stat-card .label { font-size: 10px; color: #64748b; margin-top: 1px; }
+        .stat-card.success { border-left-color: #66bb6a; }
+        .stat-card.success .number { color: #2e7d32; }
+        .stat-card.danger { border-left-color: #ef5350; }
+        .stat-card.danger .number { color: #c62828; }
+
+        .controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+        .btn {
+            padding: 6px 12px; border: none; border-radius: 6px; cursor: pointer;
+            font-weight: 600; font-size: 11px; transition: all 0.2s;
+            display: inline-flex; align-items: center; gap: 5px;
+        }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .btn-primary { background: #1a237e; color: #ffffff; }
+        .btn-primary:hover:not(:disabled) { background: #0d1445; }
+        .btn-success { background: #2e7d32; color: #ffffff; }
+        .btn-success:hover:not(:disabled) { background: #1b5e20; }
+        .btn-danger { background: #c62828; color: #ffffff; }
+        .btn-danger:hover:not(:disabled) { background: #b71c1c; }
+        .btn-word { background: #1856a8; color: #ffffff; }
+        .btn-word:hover:not(:disabled) { background: #0d3d7a; }
+        .btn-github { background: #24292e; color: #ffffff; }
+        .btn-github:hover:not(:disabled) { background: #1a1e22; }
+        .btn-delete-small {
+            background: #dc2626; color: #ffffff; border: none; padding: 4px 10px;
+            border-radius: 5px; cursor: pointer; font-size: 11px; font-weight: 600;
+        }
+        .btn-delete-small:hover:not(:disabled) { background: #b91c1c; }
+        .btn-delete-small:disabled { opacity: 0.5; cursor: not-allowed; }
+        .btn-purple { background: #6c63ff; color: #ffffff; }
+        .btn-purple:hover:not(:disabled) { background: #5a52e0; }
+        .btn-orange { background: #e65100; color: #ffffff; }
+        .btn-orange:hover:not(:disabled) { background: #bf360c; }
+        .btn-copy {
+            background: #607d8b; color: #ffffff; border: none; padding: 3px 12px;
+            border-radius: 5px; cursor: pointer; font-size: 10px; font-weight: 600;
+            transition: all 0.2s; white-space: nowrap;
+        }
+        .btn-copy:hover { background: #455a64; }
+        .btn-copy.copied { background: #2e7d32; }
+
+        .progress-container {
+            width: 100%; height: 4px; background: #e8eaf6; border-radius: 2px;
+            overflow: hidden; margin: 4px 0 10px; display: none;
+        }
+        .progress-container .fill {
+            height: 100%; background: linear-gradient(90deg, #1a237e, #42a5f5);
+            transition: width 0.3s; width: 0%;
+        }
+
+        .results { margin-top: 10px; }
+        .results-header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 8px 12px; background: #f5f7fa; border-radius: 6px 6px 0 0;
+            border-bottom: 2px solid #e0e0e0; flex-wrap: wrap; gap: 6px;
+        }
+        .results-header .count { font-weight: 600; color: #1a237e; font-size: 13px; }
+
+        .badge {
+            display: inline-block; padding: 2px 8px; border-radius: 12px;
+            font-size: 10px; font-weight: 600;
+        }
+        .badge-success { background: #c8e6c9; color: #1b5e20; }
+        .badge-danger { background: #ffcdd2; color: #b71c1c; }
+        .badge-info { background: #bbdefb; color: #0d47a1; }
+        .badge-purple { background: #e8eaf6; color: #1a237e; }
+
+        .question-list {
+            max-height: 400px; overflow-y: auto;
+            border: 1px solid #e0e0e0; border-radius: 0 0 6px 6px;
+        }
+        .question-item {
+            padding: 10px 14px; border-bottom: 1px solid #f0f0f0;
+        }
+        .question-item:hover { background: #fafafa; }
+        .question-item:last-child { border-bottom: none; }
+        .question-item .q-header {
+            display: flex; flex-wrap: wrap; gap: 5px;
+            align-items: center; margin-bottom: 3px;
+        }
+        .question-item .q-number {
+            background: #1a237e; color: #ffffff; padding: 1px 8px;
+            border-radius: 12px; font-size: 11px; font-weight: 600;
+        }
+        .question-item .q-ident {
+            background: #f5f5f5; color: #64748b; padding: 1px 6px;
+            border-radius: 12px; font-size: 9px; font-family: monospace;
+        }
+        .question-item .q-text {
+            font-weight: 500; font-size: 13px; margin: 3px 0; line-height: 1.4;
+        }
+        .question-item .q-answer {
+            background: #f1f8e9; padding: 8px 12px; border-radius: 5px;
+            margin-top: 4px; border-left: 3px solid #43a047;
+            font-size: 12px; line-height: 1.5;
+        }
+        .question-item .q-answer .label {
+            font-size: 9px; color: #558b2f; font-weight: 600;
+            text-transform: uppercase; letter-spacing: 0.5px;
+            display: block; margin-bottom: 2px;
+        }
+        .question-item .q-answer .ans-item { margin-bottom: 2px; font-size: 12px; }
+        .question-item .q-source { font-size: 10px; color: #64748b; margin-top: 3px; }
+        .question-item .q-base-tag {
+            background: #e3f2fd; color: #0d47a1; padding: 1px 8px;
+            border-radius: 12px; font-size: 10px; font-weight: 600;
+        }
+        .question-item .q-section-tag {
+            background: #f3e5f5; color: #6a1b9a; padding: 1px 8px;
+            border-radius: 12px; font-size: 10px; font-weight: 600;
+        }
+
+        .empty-state { text-align: center; padding: 28px 16px; color: #94a3b8; }
+        .empty-state .icon { font-size: 34px; display: block; margin-bottom: 6px; }
+        .empty-state h3 { color: #64748b; margin-bottom: 4px; font-size: 14px; }
+        .empty-state p { color: #94a3b8; font-size: 12px; }
+
+        .github-section {
+            margin-top: 14px; padding: 12px; border: 1px solid #e2e8f0;
+            border-radius: 10px; background: #f8fafc;
+        }
+        .github-section .section-label {
+            font-weight: 700; color: #0b3b5c; font-size: 13px; margin-bottom: 8px;
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
+        }
+        .github-section .row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+        .github-section .row-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
+        .github-section input {
+            flex: 1; min-width: 130px; padding: 7px 12px;
+            border: 1px solid #cbd5e1; border-radius: 20px;
+            font-size: 12px; outline: none; background: #ffffff;
+        }
+        .github-section input:focus { border-color: #1a237e; }
+        .github-section .btn-github-full {
+            flex: 1; min-width: 110px; padding: 7px 14px;
+            background: #24292e; color: #ffffff; border: none;
+            border-radius: 20px; font-weight: 600; font-size: 12px; cursor: pointer;
+        }
+        .github-section .btn-github-full:hover:not(:disabled) { background: #1a1e22; }
+        .github-section .btn-github-full:disabled { opacity: 0.5; cursor: not-allowed; }
+        .github-section .btn-upload-phone {
+            flex: 1; min-width: 110px; padding: 7px 14px;
+            background: #e65100; color: #ffffff; border: none;
+            border-radius: 20px; font-weight: 600; font-size: 12px; cursor: pointer;
+        }
+        .github-section .btn-upload-phone:hover { background: #bf360c; }
+        .github-section .btn-edit-list {
+            flex: 1; min-width: 110px; padding: 7px 14px;
+            background: #6c63ff; color: #ffffff; border: none;
+            border-radius: 20px; font-weight: 600; font-size: 12px; cursor: pointer;
+        }
+        .github-section .btn-edit-list:hover { background: #5a52e0; }
+        .github-section input[type="file"] { display: none; }
+        #gh-status {
+            margin-top: 8px; font-size: 11px; text-align: center;
+            font-weight: 500; color: #475569; line-height: 1.45;
+        }
+
+        .bases-list {
+            margin-top: 10px; border: 1px solid #e2e8f0;
+            border-radius: 8px; overflow: hidden; display: none;
+        }
+        .bases-list.active { display: block; }
+        .bases-list .list-header {
+            padding: 8px 12px; background: #f1f5f9;
+            font-weight: 600; font-size: 12px; color: #1a237e;
+            border-bottom: 1px solid #e2e8f0; display: flex;
+            align-items: center; gap: 6px; flex-wrap: wrap;
+        }
+        .bases-list .list-header .title { flex: 1; text-align: left; }
+        .bases-list .base-item {
+            display: flex; align-items: center; padding: 8px 12px;
+            border-bottom: 1px solid #f1f5f9; background: #ffffff; gap: 10px;
+        }
+        .bases-list .base-item:last-child { border-bottom: none; }
+        .bases-list .base-item .name {
+            flex: 1; text-align: left; font-weight: 500; font-size: 13px; color: #1f2937;
+        }
+        .bases-list .base-item input[type="checkbox"] {
+            width: 16px; height: 16px; cursor: pointer; accent-color: #dc2626; flex-shrink: 0;
+        }
+
+        .extra-section, .add-section, .scripts-section {
+            margin-top: 14px; padding: 12px; border-radius: 10px;
+        }
+        .extra-section { border: 2px solid #e8eaf6; background: #fafbff; }
+        .add-section { border: 2px solid #fff3e0; background: #fffaf5; }
+        .scripts-section { border: 2px solid #fce4ec; background: #fefafb; }
+
+        .section-title {
+            font-weight: 700; font-size: 14px; margin-bottom: 8px;
+            display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+        }
+        .extra-section .section-title { color: #1a237e; }
+        .add-section .section-title { color: #e65100; }
+        .scripts-section .section-title { color: #880e4f; }
+        .section-title .badge { font-size: 10px; padding: 2px 10px; border-radius: 12px; font-weight: 500; }
+        .extra-section .section-title .badge { background: #e8eaf6; color: #3949ab; }
+        .add-section .section-title .badge { background: #fff3e0; color: #e65100; }
+        .scripts-section .section-title .badge { background: #fce4ec; color: #880e4f; }
+
+        .extra-grid, .add-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .extra-box, .add-box {
+            border: 2px dashed #b0bec5; border-radius: 8px; padding: 10px 12px;
+            text-align: center; transition: all 0.2s; background: #ffffff;
+            cursor: pointer; min-height: 64px; display: flex;
+            flex-direction: column; justify-content: center;
+        }
+        .add-box { border-color: #ffcc80; background: #fffaf5; }
+        .extra-box:hover, .extra-box.dragover, .extra-box.loaded { border-color: #6c63ff; background: #f3f0ff; }
+        .add-box:hover, .add-box.dragover, .add-box.loaded { border-color: #e65100; background: #ffe0b2; }
+        .extra-box input[type="file"], .add-box input[type="file"] { display: none; }
+        .extra-box .icon, .add-box .icon { font-size: 20px; display: block; }
+        .extra-box .title { font-weight: 600; font-size: 12px; color: #37474f; }
+        .add-box .title { font-weight: 600; font-size: 12px; color: #e65100; }
+        .extra-box .hint { font-size: 10px; color: #90a4ae; }
+        .add-box .hint { font-size: 10px; color: #bf360c; }
+        .extra-box .file-info { font-size: 11px; color: #4a148c; font-weight: 500; margin-top: 4px; }
+        .add-box .file-info { font-size: 11px; color: #bf360c; font-weight: 500; margin-top: 4px; }
+        .extra-box .file-info .fname {
+            display: inline-block; background: #ede7f6; padding: 1px 8px;
+            border-radius: 10px; margin: 2px; font-size: 10px;
+        }
+
+        .extra-stats, .add-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 8px 0 10px; }
+        .extra-stats .stat-card { border-left-color: #6c63ff; background: #ffffff; padding: 5px 8px; }
+        .add-stats .stat-card { border-left-color: #e65100; background: #ffffff; padding: 5px 8px; }
+        .add-stats .stat-card .number { color: #e65100; font-size: 16px; }
+        .extra-stats .stat-card .number { font-size: 16px; }
+
+        .script-card {
+            border: 1px solid #fce4ec; border-radius: 8px; padding: 8px 12px;
+            margin-bottom: 6px; background: #ffffff;
+        }
+        .script-card:last-child { margin-bottom: 0; }
+        .script-card .script-row {
+            display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-bottom: 6px;
+        }
+        .script-card .script-row:last-child { margin-bottom: 0; }
+        .script-card .script-row .label {
+            font-weight: 600; font-size: 12px; color: #1a237e; min-width: 115px;
+        }
+        .script-card .script-row input {
+            flex: 1; min-width: 120px; padding: 4px 8px;
+            border: 1px solid #e0e0e0; border-radius: 4px;
+            font-size: 10px; font-family: Consolas, monospace;
+            background: #f5f5f5; color: #333; outline: none; height: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .stats { grid-template-columns: 1fr 1fr; }
+            .extra-grid, .add-grid { grid-template-columns: 1fr; }
+            .extra-stats, .add-stats { grid-template-columns: 1fr 1fr; }
+            .container { padding: 10px; }
+            .controls { flex-direction: column; align-items: stretch; }
+            .btn { width: 100%; justify-content: center; }
+            .github-section .row, .github-section .row-buttons { flex-direction: column; }
+            .script-card .script-row .label, .script-card .script-row input { min-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="top-bar">
+            <h1>🛠 Конструктор баз → <span id="headerTargetPath">fristoi/exams-clean · per/bases</span></h1>
+            <a class="btn-hub-back" href="../index.html" title="Вернуться в главный хаб">🧭 Хаб</a>
+        </div>
+        <p class="subtitle">Сборка баз, сопоставление по ident, экспорт в DOCX/JSON и синхронизация с GitHub</p>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px;">
+            <div class="upload-box" id="multiQuestionsUpload">
+                <label for="multiQuestionsFile">
+                    <span class="icon">📋</span>
+                    <div class="title">Базы с вопросами (можно несколько)</div>
+                    <div class="hint">Нажмите или перетащите .json</div>
+                    <div class="file-info" id="multiQuestionsInfo"></div>
+                </label>
+                <input type="file" id="multiQuestionsFile" accept=".json" multiple>
+            </div>
+
+            <div class="upload-box" id="multiAnswersUpload">
+                <label for="multiAnswersFile">
+                    <span class="icon">📚</span>
+                    <div class="title">Базы с ответами (можно несколько)</div>
+                    <div class="hint">Нажмите или перетащите .json</div>
+                    <div class="file-info" id="multiAnswersInfo"></div>
+                </label>
+                <input type="file" id="multiAnswersFile" accept=".json" multiple>
+            </div>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card"><div class="number" id="multiQuestionsCount">0</div><div class="label">Вопросов</div></div>
+            <div class="stat-card"><div class="number" id="multiAnswersCount">0</div><div class="label">Ответов</div></div>
+            <div class="stat-card success"><div class="number" id="multiFoundCount">0</div><div class="label">✅ Найдено</div></div>
+            <div class="stat-card danger"><div class="number" id="multiNotFoundCount">0</div><div class="label">❌ Не найдено</div></div>
+        </div>
+
+        <div class="controls">
+            <button type="button" class="btn btn-primary" id="multiFindBtn" disabled>🔍 Найти ответы</button>
+            <button type="button" class="btn btn-word" id="multiExportDocxByPersonBtn" disabled>📄 Скачать по фамилии в DOCX</button>
+            <button type="button" class="btn btn-github" id="multiGhUploadBtn" disabled>🚀 Загрузить все на GitHub</button>
+            <button type="button" class="btn btn-danger" id="multiGhCancelBtn" style="display:none;">⏹ Отменить загрузку</button>
+
+            <span style="flex:1; min-width:12px;"></span>
+
+            <button type="button" class="btn btn-success" id="multiExportBtn" disabled>📥 Скачать всё в JSON</button>
+            <button type="button" class="btn btn-word" id="multiExportDocxBtn" disabled>📄 Скачать всё в DOCX</button>
+            <button type="button" class="btn btn-danger" id="multiClearBtn">🗑️ Очистить</button>
+        </div>
+
+        <div class="progress-container" id="multiProgressContainer">
+            <div class="fill" id="multiProgressFill"></div>
+        </div>
+
+        <div class="results" id="multiResultsContainer">
+            <div class="empty-state">
+                <span class="icon">📂</span>
+                <h3>Нет данных</h3>
+                <p>Загрузите базы с вопросами и базы с ответами</p>
+            </div>
+        </div>
+
+        <!-- НАСТРОЙКИ И СИНХРОНИЗАЦИЯ С GITHUB -->
+        <div class="github-section" id="github-upload-section">
+            <div class="section-label">
+                <span>⚙️ GitHub синхронизация (единый токен)</span>
+                <button type="button" class="btn-delete-small" style="background:#64748b;" onclick="clearSavedAuth()">🧹 Сбросить токен</button>
+            </div>
+            <div class="row">
+                <input type="text" id="gh-owner" placeholder="Владелец (fristoi)" value="fristoi" style="max-width:160px;">
+                <input type="text" id="gh-repo" placeholder="Репозиторий (exams-clean)" value="exams-clean" style="max-width:190px;">
+                <input type="text" id="gh-path" placeholder="Папка (per/bases)" value="per/bases" style="max-width:170px;">
+                <input type="password" id="gh-token" placeholder="🔑 GitHub Token (github_pat_... / ghp_...)" style="flex:2;">
+            </div>
+            <div class="row">
+                <input type="text" id="new-base-name" placeholder="✍️ Название базы (для ручной загрузки)">
+            </div>
+            <div class="row-buttons">
+                <button type="button" class="btn-github-full" id="gh-upload-btn">🚀 Загрузить выбранный файл</button>
+                <button type="button" class="btn-upload-phone" id="gh-upload-phone-btn">📤 Загрузить с устройства</button>
+                <button type="button" class="btn-edit-list" id="gh-edit-list-btn">✏️ Редактировать список</button>
+                <input type="file" id="phone-file-input" accept=".json">
+            </div>
+            <div id="gh-status">Ожидание действий...</div>
+
+            <div class="bases-list" id="basesList">
+                <div class="list-header">
+                    <span class="title" id="basesListTitle">📋 Список баз:</span>
+                    <button type="button" class="btn-delete-small" id="selectAllBtn" style="display:none; background:#607d8b;" onclick="toggleSelectAll()">☑️ Выбрать все</button>
+                    <button type="button" class="btn-delete-small" id="deleteSelectedBtn" style="display:none;" onclick="deleteSelectedBases()">🗑️ Удалить выбранные</button>
+                </div>
+                <div id="basesListItems">
+                    <div style="padding:12px;text-align:center;color:#94a3b8;font-size:12px;">Загрузка...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ОБЪЕДИНЕНИЕ ФАЙЛОВ С РАЗДЕЛАМИ -->
+        <hr>
+
+        <div class="extra-section">
+            <div class="section-title">
+                🛠 Объединение файлов с разделами
+                <span class="badge">создание новой базы</span>
+            </div>
+
+            <div class="extra-grid">
+                <div class="extra-box" id="mergeSectionsUpload">
+                    <label for="mergeSectionsFile">
+                        <span class="icon">📂</span>
+                        <div class="title">Выберите файлы для объединения</div>
+                        <div class="hint">Нажмите или перетащите (можно несколько)</div>
+                        <div class="file-info" id="mergeSectionsInfo"></div>
+                    </label>
+                    <input type="file" id="mergeSectionsFile" accept=".json" multiple>
+                </div>
+
+                <div style="display:flex;flex-direction:column;justify-content:center;background:#f8f9fa;border-radius:8px;padding:12px;font-size:12px;color:#64748b;text-align:center;">
+                    <strong style="color:#1a237e;margin-bottom:4px;">Как это работает:</strong>
+                    1. Файлы сортируются по числу в начале имени<br>
+                    2. Вопросы объединяются в один файл<br>
+                    3. Присваивается сквозной номер (punkt)<br>
+                    4. Добавляется поле <strong style="color:#1a237e;">source</strong> — имя файла
+                </div>
+            </div>
+
+            <div class="extra-stats">
+                <div class="stat-card"><div class="number" id="extraFileCount">0</div><div class="label">📄 Файлов</div></div>
+                <div class="stat-card"><div class="number" id="extraQuestionsCount">0</div><div class="label">📋 Вопросов</div></div>
+                <div class="stat-card success"><div class="number" id="extraSectionsCount">0</div><div class="label">📁 Разделов</div></div>
+            </div>
+
+            <div class="controls">
+                <button type="button" class="btn btn-purple" id="mergeSectionsBtn" disabled>🔗 Объединить в одну базу</button>
+                <button type="button" class="btn btn-danger" id="extraClearBtn">🗑️ Очистить</button>
+            </div>
+
+            <div class="progress-container" id="extraProgressContainer">
+                <div class="fill" id="extraProgressFill"></div>
+            </div>
+
+            <div class="results" id="extraResultsContainer">
+                <div class="empty-state">
+                    <span class="icon">📂</span>
+                    <h3>Нет файлов</h3>
+                    <p>Выберите несколько JSON-файлов с вопросами</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ДОБАВЛЕНИЕ ФАЙЛОВ К СУЩЕСТВУЮЩЕЙ БАЗЕ -->
+        <hr>
+
+        <div class="add-section">
+            <div class="section-title">
+                ➕ Добавление файлов к существующей базе
+                <span class="badge">продолжение нумерации</span>
+            </div>
+
+            <div class="add-grid">
+                <div class="add-box" id="addExistingUpload">
+                    <label for="addExistingFile">
+                        <span class="icon">📦</span>
+                        <div class="title">1. Загрузите СУЩЕСТВУЮЩУЮ базу</div>
+                        <div class="hint">Собранный JSON-файл базы</div>
+                        <div class="file-info" id="addExistingInfo"></div>
+                    </label>
+                    <input type="file" id="addExistingFile" accept=".json">
+                </div>
+
+                <div class="add-box" id="addNewUpload">
+                    <label for="addNewFile">
+                        <span class="icon">📁</span>
+                        <div class="title">2. Загрузите НОВЫЕ файлы</div>
+                        <div class="hint">22_, 23_, 24_... (можно несколько)</div>
+                        <div class="file-info" id="addNewInfo"></div>
+                    </label>
+                    <input type="file" id="addNewFile" accept=".json" multiple>
+                </div>
+            </div>
+
+            <div class="add-stats">
+                <div class="stat-card"><div class="number" id="addExistingQuestions">0</div><div class="label">📋 Вопросов в базе</div></div>
+                <div class="stat-card"><div class="number" id="addNewQuestions">0</div><div class="label">➕ Новых вопросов</div></div>
+                <div class="stat-card success"><div class="number" id="addNewSections">0</div><div class="label">📁 Новых разделов</div></div>
+            </div>
+
+            <div class="controls">
+                <button type="button" class="btn btn-orange" id="addToBaseBtn" disabled>➕ Добавить к базе</button>
+                <button type="button" class="btn btn-danger" id="addClearBtn">🗑️ Очистить</button>
+            </div>
+
+            <div class="progress-container" id="addProgressContainer">
+                <div class="fill" id="addProgressFill"></div>
+            </div>
+
+            <div class="results" id="addResultsContainer">
+                <div class="empty-state">
+                    <span class="icon">📦</span>
+                    <h3>Нужно 2 файла</h3>
+                    <p>Существующая база + новые файлы</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- СКРИПТЫ -->
+        <hr>
+
+        <div class="scripts-section">
+            <div class="section-title">
+                📜 Скрипты
+                <span class="badge">для WebTutor</span>
+            </div>
+
+            <div class="script-card">
+                <div class="script-row">
+                    <span class="label">🧹 Сборщик (ПК)</span>
+                    <button type="button" class="btn-copy" onclick="copyScriptText('scriptCollectorPC')">📋 ПК</button>
+                    <input type="text" id="scriptCollectorPC" value="(function(){console.log('🔍 Начинаем сбор вопросов...');function cleanQuestionText(t){return t?t.replace(/(укажите все правильные ответы)/gi,''):t}let allQuestions=[],sequence=window.g_oPlayer?.aSequence;if(!sequence)return console.log('❌ g_oPlayer не найден');for(let i=0;i<sequence.length;i++){let item=sequence[i];if(item.sType!=='choice'&&item.sType!=='select')continue;let questionText=item.sQuestionText;if(!questionText)continue;let cleanedQuestion=cleanQuestionText(questionText);let punkt='';if(item.sTitle){let match=item.sTitle.match(/[\d\.]+/);if(match)punkt=match[0]}let ident=item.sIdent||item._id||item.id;let renderChoice=item.jxResponse?.[0]?.getElementsByTagName('render_choice')[0];let labels=renderChoice?renderChoice.getElementsByTagName('response_label'):[];let idToText={};for(let lbl of labels){let id=lbl.getAttribute('ident');let mattext=lbl.getElementsByTagName('mattext')[0];if(id&&mattext){idToText[id]=mattext.textContent.trim()}}let correctAnswers=[],wrongAnswers=[],allAnswers=[];for(let lbl of labels){let ws_right=lbl.getAttribute('ws_right');let id=lbl.getAttribute('ident');if(idToText[id]){let answerText=idToText[id];let isCorrect=(ws_right==='1');allAnswers.push({text:answerText,correct:isCorrect});if(isCorrect)correctAnswers.push(answerText);else wrongAnswers.push(answerText)}}if(correctAnswers.length>0||wrongAnswers.length>0){allQuestions.push({ident:ident,punkt:punkt,question:cleanedQuestion,correct:correctAnswers,wrong:wrongAnswers,all_answers:allAnswers,answer:correctAnswers.length===1?correctAnswers[0]:correctAnswers.map(a=>'++ '+a).join('\n')})}}if(allQuestions.length>0){let blob=new Blob([JSON.stringify(allQuestions,null,2)],{type:'application/json'});let url=URL.createObjectURL(blob);let a=document.createElement('a');a.href=url;a.download=`база_${new Date().toISOString().slice(0,10)}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}})();" readonly>
+                </div>
+                <div class="script-row">
+                    <span class="label">📱 Сборщик (тел)</span>
+                    <button type="button" class="btn-copy" onclick="copyScriptText('scriptCollectorTel')">📱 Тел</button>
+                    <input type="text" id="scriptCollectorTel" value="javascript:(function(){const p=window.g_oPlayer;if(!p)return;const q=[];const clean=t=>t?t.replace(/(укажите все правильные ответы)/gi,''):t;const seq=p.aSequence||[];for(let i=0;i<seq.length;i++){const item=seq[i];if(item.sType!=='choice'&&item.sType!=='select')continue;const qt=item.sQuestionText;if(!qt)continue;const qClean=clean(qt);let punkt='';if(item.sTitle){const m=item.sTitle.match(/[\d\.]+/);if(m)punkt=m[0];}const rc=item.jxResponse?.[0]?.getElementsByTagName('render_choice')[0];const labels=rc?rc.getElementsByTagName('response_label'):[];const idToText={};for(const lbl of labels){const id=lbl.getAttribute('ident');const mt=lbl.getElementsByTagName('mattext')[0];if(id&&mt)idToText[id]=mt.textContent.trim();}const correct=[],wrong=[];for(const lbl of labels){const id=lbl.getAttribute('ident');const ws=lbl.getAttribute('ws_right');if(idToText[id]){if(ws==='1')correct.push(idToText[id]);else wrong.push(idToText[id]);}}if(correct.length||wrong.length){q.push({ident:item.sIdent||item._id||item.id,punkt,question:qClean,correct,wrong,all_answers:[...correct,...wrong].map(t=>({text:t,correct:correct.includes(t)})),answer:correct.length===1?correct[0]:correct.map(a=>'++ '+a).join('\n')});}}if(q.length){const blob=new Blob([JSON.stringify(q,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`база_${new Date().toISOString().slice(0,10)}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{document.body.removeChild(a);URL.revokeObjectURL(url);},2000);}})();" readonly>
+                </div>
+            </div>
+
+            <div class="script-card">
+                <div class="script-row">
+                    <span class="label">🗺 Карта (ПК)</span>
+                    <button type="button" class="btn-copy" onclick="copyScriptText('scriptMapPC')">📋 ПК</button>
+                    <input type="text" id="scriptMapPC" value="(function(){let examTitle=document.querySelector('span[wtq-elem=&quot;ass-title&quot;]')?.innerText?.trim()||'';function getFileBaseName(title){const t=title.toLowerCase();if(t.includes('пожарная безопасность')||t.includes('пожарной безопасности'))return '_Экза_ППБ';if(t.includes('правила техники безопасности')||t.includes('техники безопасности'))return '_Экза_ПТБ';if(t.includes('техническая эксплуатация')||t.includes('технической эксплуатации'))return '_Экза_ПТЭ';return '_Экза_'+title.replace(/[\\/:*?&quot;&lt;&gt;|]/g,'_').trim();}const baseName=getFileBaseName(examTitle);let mapData=[];document.querySelectorAll('tr[data-ident]').forEach(row=>{mapData.push({ident:row.getAttribute('data-ident'),number:row.querySelector('.wtq-map-q-number')?.innerText||'',question:row.querySelector('.wtq-map-q-text')?.innerText||'',type:row.querySelector('.wtq-map-q-type')?.innerText||''});});if(mapData.length>0){const url=URL.createObjectURL(new Blob([JSON.stringify(mapData,null,2)],{type:'application/json'}));let a=document.createElement('a');a.href=url;a.download=`${baseName}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);}})();" readonly>
+                </div>
+                <div class="script-row">
+                    <span class="label">📱 Карта (тел)</span>
+                    <button type="button" class="btn-copy" onclick="copyScriptText('scriptMapTel')">📱 Тел</button>
+                    <input type="text" id="scriptMapTel" value="javascript:(function(){let mapData=[];document.querySelectorAll('tr[data-ident]').forEach(row=>{mapData.push({ident:row.getAttribute('data-ident'),number:row.querySelector('.wtq-map-q-number')?.innerText||'',question:row.querySelector('.wtq-map-q-text')?.innerText||'',type:row.querySelector('.wtq-map-q-type')?.innerText||''});});if(mapData.length>0){const url=URL.createObjectURL(new Blob([JSON.stringify(mapData,null,2)],{type:'application/json'}));let a=document.createElement('a');a.href=url;a.download=`карта_${new Date().toISOString().slice(0,10)}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);}else{alert('Элементы карты вопросов не найдены.');}})();" readonly>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const HUB_TOKEN_KEY = 'hub_gh_token';
+        const STORAGE_KEYS = {
+            TOKEN: 'exams_builder_gh_token',
+            OWNER: 'exams_builder_gh_owner',
+            REPO: 'exams_builder_gh_repo',
+            PATH: 'exams_builder_gh_path'
+        };
+
+        function readSharedToken() {
+            try {
+                const hubTok = (localStorage.getItem(HUB_TOKEN_KEY) || '').trim();
+                if (hubTok) return hubTok;
+                return (localStorage.getItem(STORAGE_KEYS.TOKEN) || '').trim();
+            } catch (e) {
+                return '';
+            }
+        }
+
+        function writeSharedToken(token) {
+            try {
+                if (token) {
+                    localStorage.setItem(HUB_TOKEN_KEY, token);
+                    localStorage.setItem(STORAGE_KEYS.TOKEN, token);
+                } else {
+                    localStorage.removeItem(HUB_TOKEN_KEY);
+                    localStorage.removeItem(STORAGE_KEYS.TOKEN);
+                }
+            } catch (e) {}
+        }
+
+        function getGhConfig() {
+            const owner = (document.getElementById('gh-owner')?.value || '').trim() || 'fristoi';
+            const repo = (document.getElementById('gh-repo')?.value || '').trim() || 'exams-clean';
+            const basePath = (document.getElementById('gh-path')?.value || '').trim().replace(/^\/+|\/+$/g, '') || 'per/bases';
+            const token = (document.getElementById('gh-token')?.value || '').trim() || readSharedToken();
+            return { owner, repo, basePath, token };
+        }
+
+        function syncGhHeader() {
+            const { owner, repo, basePath } = getGhConfig();
+            const headerEl = document.getElementById('headerTargetPath');
+            if (headerEl) headerEl.textContent = `${owner}/${repo} · ${basePath}`;
+            const listTitleEl = document.getElementById('basesListTitle');
+            if (listTitleEl) listTitleEl.textContent = `📋 Список баз в ${basePath}/:`;
+        }
+
+        function ghHeaders(token, withJson = false) {
+            const headers = {
+                'Authorization': `Bearer ${token}`,
+                'Accept': 'application/vnd.github+json'
+            };
+            if (withJson) headers['Content-Type'] = 'application/json';
+            return headers;
+        }
+
+        function encodeBase64Utf8(str) {
+            const bytes = new TextEncoder().encode(str);
+            let bin = '';
+            for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+            return btoa(bin);
+        }
+
+        function decodeBase64Utf8(b64) {
+            const clean = (b64 || '').replace(/\n/g, '');
+            const bin = atob(clean);
+            const bytes = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+            return new TextDecoder().decode(bytes);
+        }
+
+        function triggerDownload(blob, fileName) {
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = fileName;
+            document.body.appendChild(link);
+            link.click();
+            setTimeout(() => {
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+            }, 2500);
+        }
+
+        function clearSavedAuth() {
+            writeSharedToken('');
+            const tokenInput = document.getElementById('gh-token');
+            if (tokenInput) tokenInput.value = '';
+            const status = document.getElementById('gh-status');
+            if (status) {
+                status.textContent = '🧹 Сохранённый токен очищен';
+                status.style.color = '#475569';
+            }
+        }
+
+        ['gh-owner', 'gh-repo', 'gh-path'].forEach((id) => {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.addEventListener('input', () => {
+                syncGhHeader();
+                try {
+                    if (id === 'gh-owner') localStorage.setItem(STORAGE_KEYS.OWNER, el.value.trim());
+                    if (id === 'gh-repo') localStorage.setItem(STORAGE_KEYS.REPO, el.value.trim());
+                    if (id === 'gh-path') localStorage.setItem(STORAGE_KEYS.PATH, el.value.trim());
+                } catch (e) {}
+            });
+        });
+
+        let tokenSaveTimer = null;
+        document.getElementById('gh-token').addEventListener('input', function () {
+            clearTimeout(tokenSaveTimer);
+            const val = this.value.trim();
+            tokenSaveTimer = setTimeout(() => {
+                if (val.length >= 10) {
+                    writeSharedToken(val);
+                }
+            }, 400);
+        });
+
+        window.addEventListener('load', () => {
+            try {
+                const savedOwner = localStorage.getItem(STORAGE_KEYS.OWNER);
+                const savedRepo = localStorage.getItem(STORAGE_KEYS.REPO);
+                const savedPath = localStorage.getItem(STORAGE_KEYS.PATH);
+                const savedToken = readSharedToken();
+                if (savedOwner) document.getElementById('gh-owner').value = savedOwner;
+                if (savedRepo) document.getElementById('gh-repo').value = savedRepo;
+                if (savedPath) document.getElementById('gh-path').value = savedPath;
+                if (savedToken) document.getElementById('gh-token').value = savedToken;
+            } catch (e) {}
+            syncGhHeader();
+        });
+
+        // ================================================================
+        // ОБЩИЕ ФУНКЦИИ РЕНДЕРА И ПАРСИНГА
+        // ================================================================
+
+        function getIdent(item) { return (item && item.ident) || ''; }
+
+        function escapeHtml(text) {
+            if (text === null || text === undefined) return '';
+            const div = document.createElement('div');
+            div.textContent = String(text);
+            return div.innerHTML;
+        }
+
+        function renderAnswerBlock(a) {
+            let html = '';
+            if (a && Array.isArray(a.all_answers) && a.all_answers.length > 0) {
+                a.all_answers.forEach((ans) => {
+                    const mark = ans.correct ? '✅' : '❌';
+                    const color = ans.correct ? '#2e7d32' : '#c62828';
+                    html += `<div class="ans-item" style="color:${color};">${mark} ${escapeHtml(ans.text)}</div>`;
+                });
+            } else if (a && (Array.isArray(a.correct) || Array.isArray(a.wrong))) {
+                (a.correct || []).forEach((ans) => {
+                    html += `<div class="ans-item" style="color:#2e7d32;">✅ ${escapeHtml(ans)}</div>`;
+                });
+                (a.wrong || []).forEach((ans) => {
+                    html += `<div class="ans-item" style="color:#c62828;">❌ ${escapeHtml(ans)}</div>`;
+                });
+            } else {
+                const answerText = a ? (a.answer || 'Нет ответа') : '❌ Ответ не найден';
+                String(answerText).split('\n').forEach((line) => {
+                    const trimmed = line.trim();
+                    if (!trimmed) return;
+                    const isCorrect = trimmed.startsWith('++');
+                    const color = isCorrect ? '#2e7d32' : '#333333';
+                    const text = isCorrect ? trimmed.replace(/^\+\+\s*/, '') : trimmed;
+                    html += `<div class="ans-item" style="color:${color};">${isCorrect ? '✅ ' : ''}${escapeHtml(text)}</div>`;
+                });
+            }
+            return html;
+        }
+
+        function getFileNumber(filename) {
+            const match = String(filename).match(/^\d+/);
+            return match ? parseInt(match[0], 10) : 999999;
+        }
+
+        // ================================================================
+        // КОПИРОВАНИЕ СКРИПТОВ
+        // ================================================================
+
+        function copyScriptText(id) {
+            const input = document.getElementById(id);
+            if (!input) { alert('❌ Скрипт не найден!'); return; }
+            const text = input.value;
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => {
+                    showCopySuccess(id);
+                }).catch(() => fallbackCopy(text, id));
+            } else {
+                fallbackCopy(text, id);
+            }
+        }
+
+        function fallbackCopy(text, id) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                if (document.execCommand('copy')) showCopySuccess(id);
+                else alert('❌ Не удалось скопировать.');
+            } catch (e) {
+                alert('❌ Ошибка копирования.');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function showCopySuccess(id) {
+            document.querySelectorAll('.btn-copy').forEach((btn) => {
+                const onclick = btn.getAttribute('onclick') || '';
+                if (onclick.includes(id)) {
+                    const originalText = btn.textContent;
+                    btn.textContent = '✅';
+                    btn.classList.add('copied');
+                    setTimeout(() => {
+                        btn.textContent = originalText;
+                        btn.classList.remove('copied');
+                    }, 1800);
+                }
+            });
+        }
+
+        // ================================================================
+        // СОПОСТАВЛЕНИЕ ВОПРОСОВ И ОТВЕТОВ
+        // ================================================================
+
+        const multiState = { questions: [], answers: [], results: [], found: 0, notFound: 0 };
+
+        function bindDropzone(boxId, inputId) {
+            const box = document.getElementById(boxId);
+            const input = document.getElementById(inputId);
+            if (!box || !input) return;
+            box.addEventListener('dragover', (e) => { e.preventDefault(); box.classList.add('dragover'); });
+            box.addEventListener('dragleave', () => box.classList.remove('dragover'));
+            box.addEventListener('drop', (e) => {
+                e.preventDefault();
+                box.classList.remove('dragover');
+                if (e.dataTransfer.files.length) {
+                    input.files = e.dataTransfer.files;
+                    input.dispatchEvent(new Event('change'));
+                }
+            });
+        }
+
+        bindDropzone('multiQuestionsUpload', 'multiQuestionsFile');
+        bindDropzone('multiAnswersUpload', 'multiAnswersFile');
+        bindDropzone('mergeSectionsUpload', 'mergeSectionsFile');
+        bindDropzone('addExistingUpload', 'addExistingFile');
+        bindDropzone('addNewUpload', 'addNewFile');
+
+        document.getElementById('multiQuestionsFile').addEventListener('change', function () {
+            const files = this.files;
+            if (!files || files.length === 0) return;
+
+            multiState.questions = [];
+            const fileNames = [];
+            let processed = 0, hasError = false;
+
+            for (let i = 0; i < files.length; i++) {
+                const file = files[i];
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    try {
+                        const data = JSON.parse(event.target.result);
+                        if (!Array.isArray(data)) throw new Error('Ожидался массив JSON');
+                        const name = file.name.replace(/\.json$/i, '');
+                        multiState.questions.push({ data, fileName: name });
+                        fileNames.push(name);
+                    } catch (err) {
+                        alert(`❌ Ошибка в "${file.name}": ${err.message}`);
+                        hasError = true;
+                    }
+                    processed++;
+                    if (processed === files.length && !hasError) {
+                        updateMultiQuestionsInfo(fileNames);
+                        updateMultiButtons();
+                    }
+                };
+                reader.readAsText(file);
+            }
+        });
+
+        function updateMultiQuestionsInfo(fileNames) {
+            const total = multiState.questions.reduce((sum, b) => sum + b.data.length, 0);
+            document.getElementById('multiQuestionsCount').textContent = total;
+            let html = '';
+            fileNames.forEach((name) => {
+                const count = multiState.questions.find((b) => b.fileName === name)?.data.length || 0;
+                html += `<span class="fname">📄 ${escapeHtml(name)} (${count})</span>`;
+            });
+            html += `<div style="font-size:10px;color:#64748b;margin-top:2px;">баз: ${multiState.questions.length}, вопросов: ${total}</div>`;
+            document.getElementById('multiQuestionsInfo').innerHTML = html;
+            document.getElementById('multiQuestionsUpload').classList.add('loaded');
+        }
+
+        document.getElementById('multiAnswersFile').addEventListener('change', function () {
+            const files = this.files;
+            if (!files || files.length === 0) return;
+
+            multiState.answers = [];
+            const fileNames = [];
+            let processed = 0, hasError = false;
+
+            for (let i = 0; i < files.length; i++) {
+                const file = files[i];
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    try {
+                        const data = JSON.parse(event.target.result);
+                        if (!Array.isArray(data)) throw new Error('Ожидался массив JSON');
+                        const name = file.name.replace(/\.json$/i, '');
+                        multiState.answers.push({ data, fileName: name });
+                        fileNames.push(name);
+                    } catch (err) {
+                        alert(`❌ Ошибка в "${file.name}": ${err.message}`);
+                        hasError = true;
+                    }
+                    processed++;
+                    if (processed === files.length && !hasError) {
+                        updateMultiAnswersInfo(fileNames);
+                        updateMultiButtons();
+                    }
+                };
+                reader.readAsText(file);
+            }
+        });
+
+        function updateMultiAnswersInfo(fileNames) {
+            const total = multiState.answers.reduce((sum, b) => sum + b.data.length, 0);
+            document.getElementById('multiAnswersCount').textContent = total;
+            let html = '';
+            fileNames.forEach((name) => {
+                const count = multiState.answers.find((b) => b.fileName === name)?.data.length || 0;
+                html += `<span class="fname">📚 ${escapeHtml(name)} (${count})</span>`;
+            });
+            html += `<div style="font-size:10px;color:#64748b;margin-top:2px;">баз: ${multiState.answers.length}, записей: ${total}</div>`;
+            document.getElementById('multiAnswersInfo').innerHTML = html;
+            document.getElementById('multiAnswersUpload').classList.add('loaded');
+        }
+
+        function updateMultiButtons() {
+            document.getElementById('multiFindBtn').disabled = !(multiState.questions.length > 0 && multiState.answers.length > 0);
+        }
+
+        function multiFindAnswers() {
+            const progressContainer = document.getElementById('multiProgressContainer');
+            const progressFill = document.getElementById('multiProgressFill');
+            progressContainer.style.display = 'block';
+
+            const indexById = new Map();
+            multiState.answers.forEach((base) => {
+                base.data.forEach((item) => {
+                    const id = getIdent(item);
+                    if (id && !indexById.has(id)) indexById.set(id, item);
+                });
+            });
+
+            const results = [];
+            let found = 0, notFound = 0, processed = 0;
+            const total = multiState.questions.reduce((sum, b) => sum + b.data.length, 0) || 1;
+
+            multiState.questions.forEach((base) => {
+                const baseResults = [];
+                base.data.forEach((item) => {
+                    const id = getIdent(item);
+                    const match = id ? indexById.get(id) : null;
+                    if (match) {
+                        found++;
+                        baseResults.push({ question: item, answer: match });
+                    } else {
+                        notFound++;
+                        baseResults.push({ question: item, answer: null });
+                    }
+                    processed++;
+                    progressFill.style.width = `${(processed / total) * 100}%`;
+                });
+                results.push({ baseName: base.fileName, items: baseResults });
+            });
+
+            setTimeout(() => {
+                progressContainer.style.display = 'none';
+                progressFill.style.width = '0%';
+            }, 350);
+
+            multiState.results = results;
+            multiState.found = found;
+            multiState.notFound = notFound;
+
+            document.getElementById('multiFoundCount').textContent = found;
+            document.getElementById('multiNotFoundCount').textContent = notFound;
+
+            multiRenderResults(results);
+            ['multiExportBtn', 'multiExportDocxBtn', 'multiExportDocxByPersonBtn', 'multiGhUploadBtn'].forEach((id) => {
+                document.getElementById(id).disabled = false;
+            });
+        }
+
+        function multiRenderResults(data) {
+            const container = document.getElementById('multiResultsContainer');
+            if (!data.length) {
+                container.innerHTML = `<div class="empty-state"><span class="icon">🔍</span><h3>Ничего не найдено</h3></div>`;
+                return;
+            }
+
+            let html = `
+                <div class="results-header">
+                    <span class="count">📋 Всего: ${multiState.found + multiState.notFound} вопросов</span>
+                    <span>
+                        <span class="badge badge-success">✅ Найдено: ${multiState.found}</span>
+                        <span class="badge badge-danger">❌ Не найдено: ${multiState.notFound}</span>
+                    </span>
+                </div>
+                <div class="question-list">
+            `;
+
+            let globalCounter = 0;
+            data.forEach((base) => {
+                html += `
+                    <div style="padding:10px 14px;background:#e8eaf6;border-bottom:2px solid #1a237e;">
+                        <strong style="color:#1a237e;font-size:14px;">📁 ${escapeHtml(base.baseName)}</strong>
+                        <span style="font-size:11px;color:#64748b;margin-left:8px;">(${base.items.length} вопросов)</span>
+                    </div>
+                `;
+                base.items.forEach((item) => {
+                    globalCounter++;
+                    const q = item.question;
+                    const a = item.answer;
+                    const source = a ? (a.source || '') : '';
+                    html += `
+                        <div class="question-item">
+                            <div class="q-header">
+                                <span class="q-number">#${globalCounter}</span>
+                                <span class="q-base-tag">${escapeHtml(base.baseName)}</span>
+                                <span class="q-ident">🆔 ${escapeHtml(getIdent(q) || '—')}</span>
+                            </div>
+                            <div class="q-text">${escapeHtml(q.question || 'Вопрос не указан')}</div>
+                            <div class="q-answer">
+                                <span class="label">📖 Ответ:</span>
+                                ${renderAnswerBlock(a)}
+                            </div>
+                            ${source ? `<div class="q-source">📌 Источник: ${escapeHtml(source)}</div>` : ''}
+                        </div>
+                    `;
+                });
+            });
+
+            html += '</div>';
+            container.innerHTML = html;
+        }
+
+        // ================================================================
+        // ЭКСПОРТ В DOCX
+        // ================================================================
+
+        function buildDocxParagraphsForBases(basesList) {
+            const { Paragraph, TextRun, AlignmentType } = window.docx;
+            const children = [];
+            let totalQuestions = 0;
+
+            basesList.forEach((base) => {
+                let baseCounter = 0;
+                children.push(new Paragraph({
+                    children: [new TextRun({ text: base.baseName, size: 28, bold: true, font: 'Calibri' })],
+                    spacing: { before: 280, after: 120 }
+                }));
+                children.push(new Paragraph({
+                    children: [new TextRun({ text: '─────────────────────────────────────────────', size: 16, color: 'cccccc', font: 'Calibri' })],
+                    spacing: { after: 120 }
+                }));
+
+                base.items.forEach((item) => {
+                    baseCounter++;
+                    totalQuestions++;
+                    const q = item.question;
+                    const a = item.answer;
+                    const source = a ? (a.source || '') : '';
+
+                    children.push(new Paragraph({
+                        children: [
+                            new TextRun({ text: `${baseCounter}.`, size: 24, bold: true, font: 'Calibri' }),
+                            new TextRun({ text: ` ${q.question || 'Вопрос не указан'}`, size: 22, font: 'Calibri' })
+                        ],
+                        spacing: { before: 180, after: 60 }
+                    }));
+
+                    if (a && Array.isArray(a.all_answers) && a.all_answers.length > 0) {
+                        a.all_answers.forEach((ans) => {
+                            children.push(new Paragraph({
+                                children: [new TextRun({
+                                    text: `${ans.correct ? '✅' : '❌'} ${ans.text}`,
+                                    size: 20,
+                                    color: ans.correct ? '2e7d32' : 'c62828',
+                                    font: 'Calibri'
+                                })],
+                                spacing: { after: 10 },
+                                indent: { firstLine: 360 }
+                            }));
+                        });
+                    } else if (a && (Array.isArray(a.correct) || Array.isArray(a.wrong))) {
+                        (a.correct || []).forEach((ans) => {
+                            children.push(new Paragraph({
+                                children: [new TextRun({ text: `✅ ${ans}`, size: 20, color: '2e7d32', font: 'Calibri' })],
+                                spacing: { after: 10 },
+                                indent: { firstLine: 360 }
+                            }));
+                        });
+                        (a.wrong || []).forEach((ans) => {
+                            children.push(new Paragraph({
+                                children: [new TextRun({ text: `❌ ${ans}`, size: 20, color: 'c62828', font: 'Calibri' })],
+                                spacing: { after: 10 },
+                                indent: { firstLine: 360 }
+                            }));
+                        });
+                    } else {
+                        const answerText = a ? (a.answer || 'Нет ответа') : '❌ Ответ не найден';
+                        String(answerText).split('\n').forEach((line) => {
+                            const trimmed = line.trim();
+                            if (!trimmed) return;
+                            const isCorrect = trimmed.startsWith('++');
+                            const text = isCorrect ? trimmed.replace(/^\+\+\s*/, '') : trimmed;
+                            children.push(new Paragraph({
+                                children: [new TextRun({
+                                    text: (isCorrect ? '✅ ' : '') + text,
+                                    size: 20,
+                                    color: isCorrect ? '2e7d32' : '333333',
+                                    font: 'Calibri'
+                                })],
+                                spacing: { after: 10 },
+                                indent: { firstLine: 360 }
+                            }));
+                        });
+                    }
+
+                    if (source) {
+                        children.push(new Paragraph({
+                            children: [new TextRun({ text: `Источник: ${source}`, size: 16, color: '78909c', font: 'Calibri' })],
+                            spacing: { after: 20 }
+                        }));
+                    }
+                });
+            });
+
+            children.push(new Paragraph({
+                children: [new TextRun({
+                    text: `Всего вопросов: ${totalQuestions}  |  Дата: ${new Date().toLocaleString('ru-RU')}`,
+                    size: 16, color: '78909c', font: 'Calibri'
+                })],
+                alignment: AlignmentType.CENTER,
+                spacing: { before: 150, after: 80 }
+            }));
+
+            return children;
+        }
+
+        document.getElementById('multiExportDocxBtn').addEventListener('click', async function () {
+            if (!multiState.results.length) { alert('❌ Сначала найдите ответы!'); return; }
+            if (typeof window.docx === 'undefined') { alert('❌ Библиотека docx.js не загружена!'); return; }
+
+            try {
+                const { Document, Packer } = window.docx;
+                const doc = new Document({
+                    sections: [{
+                        properties: { page: { margin: { top: 1000, right: 1000, bottom: 1000, left: 1000 } } },
+                        children: buildDocxParagraphsForBases(multiState.results)
+                    }]
+                });
+                const blob = await Packer.toBlob(doc);
+                triggerDownload(blob, `Объединённая_база_${new Date().toISOString().slice(0, 10)}.docx`);
+            } catch (err) {
+                alert(`❌ Ошибка создания DOCX: ${err.message}`);
+            }
+        });
+
+        document.getElementById('multiExportDocxByPersonBtn').addEventListener('click', async function () {
+            if (!multiState.results.length) { alert('❌ Сначала найдите ответы!'); return; }
+            if (typeof window.docx === 'undefined') { alert('❌ Библиотека docx.js не загружена!'); return; }
+
+            const grouped = {};
+            multiState.results.forEach((base) => {
+                const person = base.baseName.split('_')[0].trim() || 'Без_фамилии';
+                if (!grouped[person]) grouped[person] = [];
+                grouped[person].push(base);
+            });
+
+            const persons = Object.keys(grouped);
+            if (!persons.length) return;
+
+            const btn = this;
+            btn.disabled = true;
+            btn.textContent = '⏳ Создание файлов...';
+
+            const { Document, Packer } = window.docx;
+            const now = new Date();
+            const dateStr = String(now.getDate()).padStart(2, '0') +
+                String(now.getMonth() + 1).padStart(2, '0') +
+                String(now.getFullYear()).slice(-2);
+
+            let created = 0;
+            for (const person of persons) {
+                try {
+                    const doc = new Document({
+                        sections: [{
+                            properties: { page: { margin: { top: 1000, right: 1000, bottom: 1000, left: 1000 } } },
+                            children: buildDocxParagraphsForBases(grouped[person])
+                        }]
+                    });
+                    const blob = await Packer.toBlob(doc);
+                    triggerDownload(blob, `${person}_экза_${dateStr}.docx`);
+                    created++;
+                    btn.textContent = `⏳ Создано ${created}/${persons.length}...`;
+                    await new Promise((r) => setTimeout(r, 450));
+                } catch (err) {
+                    console.error(`Ошибка для ${person}:`, err);
+                }
+            }
+
+            btn.disabled = false;
+            btn.textContent = '📄 Скачать по фамилии в DOCX';
+            alert(`✅ Готово! Создано файлов: ${created}`);
+        });
+
+        document.getElementById('multiExportBtn').addEventListener('click', function () {
+            if (!multiState.results.length) return;
+            multiState.results.forEach((base) => {
+                const data = base.items.map((item) => item.answer).filter(Boolean);
+                if (!data.length) return;
+                const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json;charset=utf-8' });
+                triggerDownload(blob, `${base.baseName}_с_ответами.json`);
+            });
+        });
+
+        document.getElementById('multiClearBtn').addEventListener('click', function () {
+            multiState.questions = [];
+            multiState.answers = [];
+            multiState.results = [];
+            multiState.found = 0;
+            multiState.notFound = 0;
+
+            ['multiQuestionsCount', 'multiAnswersCount', 'multiFoundCount', 'multiNotFoundCount'].forEach((id) => {
+                document.getElementById(id).textContent = '0';
+            });
+            document.getElementById('multiQuestionsInfo').innerHTML = '';
+            document.getElementById('multiAnswersInfo').innerHTML = '';
+            document.getElementById('multiQuestionsUpload').classList.remove('loaded');
+            document.getElementById('multiAnswersUpload').classList.remove('loaded');
+            document.getElementById('multiQuestionsFile').value = '';
+            document.getElementById('multiAnswersFile').value = '';
+            document.getElementById('multiResultsContainer').innerHTML = `
+                <div class="empty-state">
+                    <span class="icon">📂</span>
+                    <h3>Нет данных</h3>
+                    <p>Загрузите базы с вопросами и базы с ответами</p>
+                </div>
+            `;
+            ['multiFindBtn', 'multiExportBtn', 'multiExportDocxBtn', 'multiExportDocxByPersonBtn', 'multiGhUploadBtn'].forEach((id) => {
+                document.getElementById(id).disabled = true;
+            });
+            document.getElementById('multiProgressContainer').style.display = 'none';
+        });
+
+        // ================================================================
+        // GITHUB API: ЗАГРУЗКА, INDEX.JSON И СПИСОК БАЗ
+        // ================================================================
+
+        let uploadCancelled = false;
+        let currentBasesList = [];
+        let allSelected = false;
+
+        document.getElementById('multiGhCancelBtn').addEventListener('click', () => {
+            uploadCancelled = true;
+            const status = document.getElementById('gh-status');
+            status.innerHTML = '⏹ <strong>Отмена загрузки...</strong>';
+            status.style.color = '#dc2626';
+        });
+
+        async function getRepoContent(owner, repo, filePath, token) {
+            const url = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${filePath.split('/').map(encodeURIComponent).join('/')}`;
+            return fetch(url, { headers: ghHeaders(token) });
+        }
+
+        async function putRepoContent(owner, repo, filePath, contentText, message, token, sha = '') {
+            const url = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${filePath.split('/').map(encodeURIComponent).join('/')}`;
+            const payload = {
+                message,
+                content: encodeBase64Utf8(contentText)
+            };
+            if (sha) payload.sha = sha;
+
+            const res = await fetch(url, {
+                method: 'PUT',
+                headers: ghHeaders(token, true),
+                body: JSON.stringify(payload)
+            });
+            if (!res.ok) {
+                const errData = await res.json().catch(() => ({}));
+                throw new Error(errData.message || `HTTP ${res.status}`);
+            }
+            return res.json();
+        }
+
+        async function deleteRepoContent(owner, repo, filePath, sha, message, token) {
+            const url = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${filePath.split('/').map(encodeURIComponent).join('/')}`;
+            const res = await fetch(url, {
+                method: 'DELETE',
+                headers: ghHeaders(token, true),
+                body: JSON.stringify({ message, sha })
+            });
+            if (!res.ok) {
+                const errData = await res.json().catch(() => ({}));
+                throw new Error(errData.message || `HTTP ${res.status}`);
+            }
+        }
+
+        async function uploadSingleBaseToGitHub(data, baseName, cfg) {
+            if (!Array.isArray(data) || data.length === 0) throw new Error('Нет данных для загрузки');
+            const filePath = `${cfg.basePath}/${baseName}.json`;
+            let sha = '';
+            try {
+                const check = await getRepoContent(cfg.owner, cfg.repo, filePath, cfg.token);
+                if (check.status === 200) {
+                    const info = await check.json();
+                    sha = info.sha || '';
+                }
+            } catch (e) {}
+
+            await putRepoContent(
+                cfg.owner,
+                cfg.repo,
+                filePath,
+                JSON.stringify(data, null, 2),
+                `Обновление базы: ${baseName}`,
+                cfg.token,
+                sha
+            );
+        }
+
+        async function updateIndexJson(newBaseNames, cfg) {
+            const indexPath = `${cfg.basePath}/index.json`;
+            let sha = '';
+            let currentBases = [];
+
+            try {
+                const res = await getRepoContent(cfg.owner, cfg.repo, indexPath, cfg.token);
+                if (res.status === 200) {
+                    const info = await res.json();
+                    sha = info.sha || '';
+                    const parsed = JSON.parse(decodeBase64Utf8(info.content));
+                    if (Array.isArray(parsed.bases)) currentBases = parsed.bases;
+                }
+            } catch (e) {}
+
+            newBaseNames.forEach((name) => {
+                if (name && !currentBases.includes(name)) currentBases.push(name);
+            });
+            currentBases.sort((a, b) => a.localeCompare(b, 'ru'));
+
+            await putRepoContent(
+                cfg.owner,
+                cfg.repo,
+                indexPath,
+                JSON.stringify({ bases: currentBases }, null, 2),
+                `Обновление index.json (${currentBases.length} баз)`,
+                cfg.token,
+                sha
+            );
+        }
+
+        document.getElementById('multiGhUploadBtn').addEventListener('click', async function () {
+            const cfg = getGhConfig();
+            if (!cfg.token) { alert('❌ Введите GitHub Token!'); return; }
+
+            const btn = this;
+            const cancelBtn = document.getElementById('multiGhCancelBtn');
+            const status = document.getElementById('gh-status');
+
+            btn.disabled = true;
+            cancelBtn.style.display = 'inline-flex';
+            uploadCancelled = false;
+
+            try {
+                const existingFiles = [];
+                const toUpload = [];
+
+                for (let i = 0; i < multiState.results.length; i++) {
+                    const base = multiState.results[i];
+                    const filePath = `${cfg.basePath}/${base.baseName}.json`;
+                    btn.textContent = `🔍 Проверка ${i + 1}/${multiState.results.length}`;
+                    status.innerHTML = `🔍 Проверка <strong>${escapeHtml(base.baseName)}</strong> (${i + 1}/${multiState.results.length})...`;
+
+                    let exists = false;
+                    try {
+                        const res = await getRepoContent(cfg.owner, cfg.repo, filePath, cfg.token);
+                        if (res.status === 200) exists = true;
+                    } catch (e) {}
+
+                    if (exists) existingFiles.push(base.baseName);
+                    else toUpload.push(base);
+
+                    if (i < multiState.results.length - 1) await new Promise((r) => setTimeout(r, 250));
+                }
+
+                if (toUpload.length === 0) {
+                    await updateIndexJson(existingFiles, cfg);
+                    status.innerHTML = `✅ <strong>Все ${existingFiles.length} баз уже на GitHub, index.json обновлён</strong>`;
+                    status.style.color = '#16a34a';
+                    await loadBasesList();
+                } else {
+                    const successList = [];
+                    const failList = [];
+
+                    for (let i = 0; i < toUpload.length; i++) {
+                        if (uploadCancelled) break;
+                        const base = toUpload[i];
+                        const payload = base.items.map((x) => x.answer).filter(Boolean);
+                        if (!payload.length) { failList.push(base.baseName); continue; }
+
+                        btn.textContent = `⏳ Загрузка ${i + 1}/${toUpload.length}`;
+                        status.innerHTML = `⏳ Загрузка <strong>${escapeHtml(base.baseName)}</strong> (${i + 1}/${toUpload.length})...`;
+                        status.style.color = '#1f2937';
+
+                        let ok = false;
+                        for (let attempt = 1; attempt <= 3; attempt++) {
+                            if (uploadCancelled) break;
+                            try {
+                                await uploadSingleBaseToGitHub(payload, base.baseName, cfg);
+                                ok = true;
+                                successList.push(base.baseName);
+                                break;
+                            } catch (err) {
+                                if (attempt < 3) await new Promise((r) => setTimeout(r, 3000));
+                            }
+                        }
+                        if (!ok) failList.push(base.baseName);
+                        if (i < toUpload.length - 1 && !uploadCancelled) {
+                            await new Promise((r) => setTimeout(r, 1500));
+                        }
+                    }
+
+                    const mergedIndexNames = [...new Set([...existingFiles, ...successList])];
+                    if (mergedIndexNames.length > 0) {
+                        await updateIndexJson(mergedIndexNames, cfg);
+                    }
+
+                    status.innerHTML = failList.length === 0
+                        ? `🎉 <strong>Загружено баз: ${successList.length}</strong> (пропущено: ${existingFiles.length})`
+                        : `⚠️ <strong>Загружено: ${successList.length}, ошибок: ${failList.length}</strong> (${escapeHtml(failList.join(', '))})`;
+                    status.style.color = failList.length === 0 ? '#16a34a' : '#d97706';
+                    await loadBasesList();
+                }
+            } catch (err) {
+                status.textContent = `❌ Ошибка: ${err.message}`;
+                status.style.color = '#dc2626';
+            }
+
+            btn.disabled = false;
+            btn.textContent = '🚀 Загрузить все на GitHub';
+            cancelBtn.style.display = 'none';
+            uploadCancelled = false;
+        });
+
+        document.getElementById('gh-upload-phone-btn').addEventListener('click', () => {
+            document.getElementById('phone-file-input').click();
+        });
+
+        document.getElementById('phone-file-input').addEventListener('change', function (e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const cfg = getGhConfig();
+            if (!cfg.token) { alert('❌ Введите GitHub Token!'); e.target.value = ''; return; }
+
+            const reader = new FileReader();
+            reader.onload = async (event) => {
+                const status = document.getElementById('gh-status');
+                try {
+                    const data = JSON.parse(event.target.result);
+                    if (!Array.isArray(data) || !data.length) throw new Error('Файл должен содержать непустой массив');
+                    const baseName = file.name.replace(/\.json$/i, '').trim();
+                    document.getElementById('new-base-name').value = baseName;
+                    await uploadSingleBaseToGitHub(data, baseName, cfg);
+                    await updateIndexJson([baseName], cfg);
+                    status.innerHTML = `🎉 <strong>База "${escapeHtml(baseName)}" загружена в ${escapeHtml(cfg.basePath)}/</strong>`;
+                    status.style.color = '#16a34a';
+                    await loadBasesList();
+                } catch (err) {
+                    status.textContent = `❌ Ошибка: ${err.message}`;
+                    status.style.color = '#dc2626';
+                }
+            };
+            reader.readAsText(file);
+            e.target.value = '';
+        });
+
+        document.getElementById('gh-upload-btn').addEventListener('click', function () {
+            const cfg = getGhConfig();
+            const baseName = (document.getElementById('new-base-name').value || '').trim().replace(/\.json$/i, '');
+            if (!cfg.token || !baseName) { alert('❌ Введите токен и название базы!'); return; }
+
+            const picker = document.createElement('input');
+            picker.type = 'file';
+            picker.accept = '.json';
+            picker.onchange = (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = async (ev) => {
+                    const status = document.getElementById('gh-status');
+                    try {
+                        const data = JSON.parse(ev.target.result);
+                        if (!Array.isArray(data)) throw new Error('Ожидался массив JSON');
+                        await uploadSingleBaseToGitHub(data, baseName, cfg);
+                        await updateIndexJson([baseName], cfg);
+                        status.innerHTML = `🎉 <strong>База "${escapeHtml(baseName)}" загружена</strong>`;
+                        status.style.color = '#16a34a';
+                        await loadBasesList();
+                    } catch (err) {
+                        status.textContent = `❌ Ошибка: ${err.message}`;
+                        status.style.color = '#dc2626';
+                    }
+                };
+                reader.readAsText(file);
+            };
+            picker.click();
+        });
+
+        async function loadBasesList() {
+            const cfg = getGhConfig();
+            const listContainer = document.getElementById('basesListItems');
+            syncGhHeader();
+
+            if (!cfg.token) {
+                listContainer.innerHTML = '<div style="padding:12px;text-align:center;color:#dc2626;font-size:12px;">❌ Введите GitHub Token</div>';
+                return;
+            }
+
+            listContainer.innerHTML = '<div style="padding:12px;text-align:center;color:#94a3b8;font-size:12px;">⏳ Загрузка...</div>';
+
+            try {
+                let basesList = [];
+                const res = await getRepoContent(cfg.owner, cfg.repo, `${cfg.basePath}/index.json`, cfg.token);
+                if (res.status === 200) {
+                    const info = await res.json();
+                    const parsed = JSON.parse(decodeBase64Utf8(info.content));
+                    if (Array.isArray(parsed.bases)) basesList = parsed.bases;
+                }
+
+                currentBasesList = basesList;
+                if (!basesList.length) {
+                    listContainer.innerHTML = '<div style="padding:12px;text-align:center;color:#94a3b8;font-size:12px;">📭 Нет баз в index.json</div>';
+                    document.getElementById('deleteSelectedBtn').style.display = 'none';
+                    document.getElementById('selectAllBtn').style.display = 'none';
+                    return;
+                }
+
+                listContainer.innerHTML = basesList.map((base) => `
+                    <div class="base-item">
+                        <span class="name">📄 ${escapeHtml(base)}</span>
+                        <input type="checkbox" class="base-checkbox" value="${escapeHtml(base)}" onchange="updateDeleteButton()">
+                    </div>
+                `).join('');
+
+                document.getElementById('selectAllBtn').style.display = 'inline-flex';
+                document.getElementById('deleteSelectedBtn').style.display = 'none';
+                allSelected = false;
+                document.getElementById('selectAllBtn').textContent = '☑️ Выбрать все';
+            } catch (err) {
+                listContainer.innerHTML = `<div style="padding:12px;text-align:center;color:#dc2626;font-size:12px;">❌ Ошибка: ${escapeHtml(err.message)}</div>`;
+            }
+        }
+
+        function updateDeleteButton() {
+            const checked = document.querySelectorAll('.base-checkbox:checked');
+            const btn = document.getElementById('deleteSelectedBtn');
+            if (checked.length > 0) {
+                btn.style.display = 'inline-flex';
+                btn.textContent = `🗑️ Удалить выбранные (${checked.length})`;
+            } else {
+                btn.style.display = 'none';
+            }
+        }
+
+        function toggleSelectAll() {
+            const checkboxes = document.querySelectorAll('.base-checkbox');
+            allSelected = !allSelected;
+            checkboxes.forEach((cb) => { cb.checked = allSelected; });
+            updateDeleteButton();
+            document.getElementById('selectAllBtn').textContent = allSelected ? '☐ Снять все' : '☑️ Выбрать все';
+        }
+
+        async function deleteSelectedBases() {
+            const checked = Array.from(document.querySelectorAll('.base-checkbox:checked'));
+            if (!checked.length) return;
+            const baseNames = checked.map((cb) => cb.value);
+            if (!confirm(`Удалить баз: ${baseNames.length}?\n\n${baseNames.join('\n')}`)) return;
+
+            const cfg = getGhConfig();
+            if (!cfg.token) { alert('❌ Введите GitHub Token'); return; }
+
+            const deleteBtn = document.getElementById('deleteSelectedBtn');
+            const status = document.getElementById('gh-status');
+            deleteBtn.disabled = true;
+
+            let deleted = [];
+            for (let i = 0; i < baseNames.length; i++) {
+                const name = baseNames[i];
+                const filePath = `${cfg.basePath}/${name}.json`;
+                status.innerHTML = `🗑️ Удаление <strong>${escapeHtml(name)}</strong> (${i + 1}/${baseNames.length})...`;
+                try {
+                    const infoRes = await getRepoContent(cfg.owner, cfg.repo, filePath, cfg.token);
+                    if (infoRes.status === 200) {
+                        const info = await infoRes.json();
+                        await deleteRepoContent(cfg.owner, cfg.repo, filePath, info.sha, `Удаление базы: ${name}`, cfg.token);
+                    }
+                    deleted.push(name);
+                } catch (err) {
+                    console.error(`Не удалось удалить ${name}:`, err);
+                }
+            }
+
+            try {
+                const remaining = currentBasesList.filter((b) => !deleted.includes(b));
+                const indexPath = `${cfg.basePath}/index.json`;
+                const idxRes = await getRepoContent(cfg.owner, cfg.repo, indexPath, cfg.token);
+                const sha = idxRes.status === 200 ? (await idxRes.json()).sha : '';
+                await putRepoContent(cfg.owner, cfg.repo, indexPath, JSON.stringify({ bases: remaining }, null, 2), 'Обновление index.json после удаления', cfg.token, sha);
+                status.innerHTML = `✅ <strong>Удалено: ${deleted.length}</strong>, index.json обновлён`;
+                status.style.color = '#16a34a';
+            } catch (err) {
+                status.innerHTML = `⚠️ Удалено: ${deleted.length}, но ошибка index.json: ${escapeHtml(err.message)}`;
+                status.style.color = '#d97706';
+            }
+
+            deleteBtn.disabled = false;
+            await loadBasesList();
+        }
+
+        document.getElementById('gh-edit-list-btn').addEventListener('click', async function () {
+            const listEl = document.getElementById('basesList');
+            if (listEl.classList.contains('active')) {
+                listEl.classList.remove('active');
+                this.textContent = '✏️ Редактировать список';
+                return;
+            }
+            listEl.classList.add('active');
+            this.textContent = '❌ Закрыть список';
+            await loadBasesList();
+        });
+
+        // ================================================================
+        // ОБЪЕДИНЕНИЕ ФАЙЛОВ С РАЗДЕЛАМИ
+        // ================================================================
+
+        const extraState = { files: [], mergedData: [], sections: [] };
+
+        document.getElementById('mergeSectionsFile').addEventListener('change', function () {
+            const files = this.files;
+            if (!files || !files.length) return;
+            extraState.files = [];
+            const fileNames = [];
+            let processed = 0, hasError = false;
+
+            for (let i = 0; i < files.length; i++) {
+                const file = files[i];
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    try {
+                        const data = JSON.parse(ev.target.result);
+                        if (!Array.isArray(data)) throw new Error('Ожидался массив JSON');
+                        extraState.files.push({
+                            file,
+                            data,
+                            name: file.name.replace(/\.json$/i, ''),
+                            number: getFileNumber(file.name)
+                        });
+                        fileNames.push(file.name);
+                    } catch (err) {
+                        alert(`❌ Ошибка в "${file.name}": ${err.message}`);
+                        hasError = true;
+                    }
+                    processed++;
+                    if (processed === files.length && !hasError) {
+                        const total = extraState.files.reduce((s, f) => s + f.data.length, 0);
+                        document.getElementById('extraFileCount').textContent = extraState.files.length;
+                        document.getElementById('extraQuestionsCount').textContent = total;
+                        document.getElementById('extraSectionsCount').textContent = extraState.files.length;
+                        document.getElementById('mergeSectionsInfo').innerHTML = fileNames.map((n) => `<span class="fname">📄 ${escapeHtml(n)}</span>`).join('');
+                        document.getElementById('mergeSectionsUpload').classList.add('loaded');
+                        document.getElementById('mergeSectionsBtn').disabled = false;
+                    }
+                };
+                reader.readAsText(file);
+            }
+        });
+
+        document.getElementById('mergeSectionsBtn').addEventListener('click', function () {
+            if (!extraState.files.length) return;
+            extraState.files.sort((a, b) => a.number - b.number);
+            let allQuestions = [];
+            let currentNumber = 1;
+            const sections = [];
+
+            extraState.files.forEach((item) => {
+                sections.push(item.name);
+                const tagged = item.data.map((q) => ({ ...q, punkt: String(currentNumber++), source: item.name }));
+                allQuestions = allQuestions.concat(tagged);
+            });
+
+            extraState.mergedData = allQuestions;
+            extraState.sections = sections;
+            renderSectionedPreview('extraResultsContainer', allQuestions, sections.length, '#6a1b9a', '#f3e5f5');
+            triggerDownload(new Blob([JSON.stringify(allQuestions, null, 2)], { type: 'application/json' }), 'объединённая_база.json');
+            alert(`✅ Готово! Вопросов: ${allQuestions.length}, разделов: ${sections.length}`);
+        });
+
+        document.getElementById('extraClearBtn').addEventListener('click', function () {
+            extraState.files = [];
+            extraState.mergedData = [];
+            extraState.sections = [];
+            ['extraFileCount', 'extraQuestionsCount', 'extraSectionsCount'].forEach((id) => {
+                document.getElementById(id).textContent = '0';
+            });
+            document.getElementById('mergeSectionsInfo').innerHTML = '';
+            document.getElementById('mergeSectionsUpload').classList.remove('loaded');
+            document.getElementById('mergeSectionsFile').value = '';
+            document.getElementById('mergeSectionsBtn').disabled = true;
+            document.getElementById('extraResultsContainer').innerHTML = `
+                <div class="empty-state"><span class="icon">📂</span><h3>Нет файлов</h3><p>Выберите несколько JSON-файлов с вопросами</p></div>
+            `;
+        });
+
+        // ================================================================
+        // ДОБАВЛЕНИЕ ФАЙЛОВ К СУЩЕСТВУЮЩЕЙ БАЗЕ
+        // ================================================================
+
+        const addState = { existingBase: [], existingBaseName: '', newFiles: [], existingMaxPunkt: 0, existingSections: [] };
+
+        document.getElementById('addExistingFile').addEventListener('change', function () {
+            const file = this.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                try {
+                    const data = JSON.parse(ev.target.result);
+                    if (!Array.isArray(data)) throw new Error('Ожидался массив JSON');
+                    addState.existingBase = data;
+                    addState.existingBaseName = file.name.replace(/\.json$/i, '');
+                    let maxP = 0;
+                    const sec = new Set();
+                    data.forEach((item) => {
+                        const n = parseInt(item.punkt, 10);
+                        if (!Number.isNaN(n) && n > maxP) maxP = n;
+                        if (item.source) sec.add(item.source);
+                    });
+                    addState.existingMaxPunkt = maxP;
+                    addState.existingSections = Array.from(sec);
+                    document.getElementById('addExistingInfo').innerHTML = `<strong>${escapeHtml(file.name)}</strong> (${data.length} вопр., посл. № ${maxP})`;
+                    document.getElementById('addExistingUpload').classList.add('loaded');
+                    refreshAddControls();
+                } catch (err) {
+                    alert(`❌ Ошибка: ${err.message}`);
+                }
+            };
+            reader.readAsText(file);
+        });
+
+        document.getElementById('addNewFile').addEventListener('change', function () {
+            const files = this.files;
+            if (!files || !files.length) return;
+            addState.newFiles = [];
+            let processed = 0, hasError = false;
+            const names = [];
+
+            for (let i = 0; i < files.length; i++) {
+                const file = files[i];
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    try {
+                        const data = JSON.parse(ev.target.result);
+                        if (!Array.isArray(data)) throw new Error('Ожидался массив JSON');
+                        addState.newFiles.push({
+                            file,
+                            data,
+                            name: file.name.replace(/\.json$/i, ''),
+                            number: getFileNumber(file.name)
+                        });
+                        names.push(file.name);
+                    } catch (err) {
+                        alert(`❌ Ошибка в "${file.name}": ${err.message}`);
+                        hasError = true;
+                    }
+                    processed++;
+                    if (processed === files.length && !hasError) {
+                        document.getElementById('addNewInfo').innerHTML = names.map((n) => `<div>📄 ${escapeHtml(n)}</div>`).join('');
+                        document.getElementById('addNewUpload').classList.add('loaded');
+                        refreshAddControls();
+                    }
+                };
+                reader.readAsText(file);
+            }
+        });
+
+        function refreshAddControls() {
+            document.getElementById('addExistingQuestions').textContent = addState.existingBase.length;
+            document.getElementById('addNewQuestions').textContent = addState.newFiles.reduce((s, f) => s + f.data.length, 0);
+            document.getElementById('addNewSections').textContent = addState.newFiles.length;
+            document.getElementById('addToBaseBtn').disabled = !(addState.existingBase.length > 0 && addState.newFiles.length > 0);
+        }
+
+        document.getElementById('addToBaseBtn').addEventListener('click', function () {
+            if (!addState.existingBase.length || !addState.newFiles.length) return;
+            addState.newFiles.sort((a, b) => a.number - b.number);
+            let currentNumber = addState.existingMaxPunkt + 1;
+            let combined = [...addState.existingBase];
+            const newSecs = [];
+
+            addState.newFiles.forEach((item) => {
+                newSecs.push(item.name);
+                const tagged = item.data.map((q) => ({ ...q, punkt: String(currentNumber++), source: item.name }));
+                combined = combined.concat(tagged);
+            });
+
+            const outName = `${addState.existingBaseName || 'база'}_дополненная.json`;
+            renderSectionedPreview('addResultsContainer', combined, addState.existingSections.length + newSecs.length, '#e65100', '#fff3e0');
+            triggerDownload(new Blob([JSON.stringify(combined, null, 2)], { type: 'application/json' }), outName);
+            alert(`✅ Готово! Всего вопросов: ${combined.length}, № с ${addState.existingMaxPunkt + 1} по ${currentNumber - 1}`);
+        });
+
+        document.getElementById('addClearBtn').addEventListener('click', function () {
+            addState.existingBase = [];
+            addState.existingBaseName = '';
+            addState.newFiles = [];
+            addState.existingMaxPunkt = 0;
+            addState.existingSections = [];
+            ['addExistingQuestions', 'addNewQuestions', 'addNewSections'].forEach((id) => {
+                document.getElementById(id).textContent = '0';
+            });
+            document.getElementById('addExistingInfo').innerHTML = '';
+            document.getElementById('addNewInfo').innerHTML = '';
+            document.getElementById('addExistingUpload').classList.remove('loaded');
+            document.getElementById('addNewUpload').classList.remove('loaded');
+            document.getElementById('addExistingFile').value = '';
+            document.getElementById('addNewFile').value = '';
+            document.getElementById('addToBaseBtn').disabled = true;
+            document.getElementById('addResultsContainer').innerHTML = `
+                <div class="empty-state"><span class="icon">📦</span><h3>Нужно 2 файла</h3><p>Существующая база + новые файлы</p></div>
+            `;
+        });
+
+        function renderSectionedPreview(containerId, data, sectionsCount, accentColor, bannerBg) {
+            const container = document.getElementById(containerId);
+            if (!container || !data.length) return;
+            let currentSection = '';
+            let counter = 0;
+            let rowsHtml = '';
+
+            data.forEach((item) => {
+                const source = item.source || '—';
+                if (source !== currentSection) {
+                    currentSection = source;
+                    rowsHtml += `<div style="padding:10px 14px;background:${bannerBg};border-bottom:2px solid ${accentColor};"><strong style="color:${accentColor};font-size:14px;">📁 ${escapeHtml(source)}</strong></div>`;
+                }
+                rowsHtml += `
+                    <div class="question-item">
+                        <div class="q-header">
+                            <span class="q-number">#${++counter}</span>
+                            <span class="q-section-tag">${escapeHtml(source)}</span>
+                            <span class="q-ident">🆔 ${escapeHtml(item.punkt || '—')}</span>
+                        </div>
+                        <div class="q-text">${escapeHtml(item.question || 'Вопрос не указан')}</div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = `
+                <div class="results-header">
+                    <span class="count">📋 Всего: ${data.length} вопросов</span>
+                    <span class="badge badge-purple">📁 Разделов: ${sectionsCount}</span>
+                </div>
+                <div class="question-list">${rowsHtml}</div>
+            `;
+        }
+
+        document.getElementById('multiFindBtn').addEventListener('click', multiFindAnswers);
+    </script>
+</body>
+</html>

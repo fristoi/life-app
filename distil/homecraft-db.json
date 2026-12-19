@@ -1,0 +1,19 @@
+{
+  "updatedAt": "2026-12-17T16:27:16.676Z",
+  "checks": {},
+  "inputs": {
+    "batchName": "",
+    "batchDate": "",
+    "sugarKg": "8",
+    "bragaWater": "32",
+    "yeast": "Турбо (1 пачка на 25-35 л)",
+    "ssVol": "16.1",
+    "ssStr": "43",
+    "ssTarget": "22",
+    "bodyVol": "5.4",
+    "bodyStr": "92",
+    "drinkTarget": "45",
+    "notes": ""
+  },
+  "history": []
+}

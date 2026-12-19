@@ -1,1 +1,251 @@
-й
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Экзамены — Хаб</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #e5e7eb;
+            color: #111827;
+            min-height: 100vh;
+            padding: 20px 14px 36px;
+        }
+        .hub {
+            max-width: 780px;
+            margin: 0 auto;
+        }
+        .hub-header {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 18px 20px;
+            margin-bottom: 14px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .hub-header-text {
+            min-width: 0;
+        }
+        .hub-header h1 {
+            font-size: 20px;
+            color: #0b3b5c;
+            margin-bottom: 4px;
+        }
+        .hub-header p {
+            font-size: 13px;
+            color: #64748b;
+        }
+        .btn-main-hub {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            background: #eff6ff;
+            color: #0b3b5c;
+            border: 1px solid #bfdbfe;
+            border-radius: 10px;
+            padding: 8px 12px;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+            flex-shrink: 0;
+            transition: background 0.15s ease, border-color 0.15s ease;
+        }
+        .btn-main-hub:hover {
+            background: #dbeafe;
+            border-color: #93c5fd;
+        }
+        .cards {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+        .card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            text-decoration: none;
+            color: inherit;
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 18px 20px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+            transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+        }
+        .card:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 18px rgba(11, 59, 92, 0.1);
+            border-color: #0b3b5c;
+        }
+        .card-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .card-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            flex-shrink: 0;
+            background: #eff6ff;
+        }
+        .card-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 3px;
+        }
+        .card-desc {
+            font-size: 12px;
+            color: #64748b;
+            line-height: 1.35;
+        }
+        .card-arrow {
+            font-size: 18px;
+            color: #0b3b5c;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        .hub-footer {
+            margin-top: 14px;
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 12px 16px;
+            border: 1px solid #e2e8f0;
+            font-size: 12px;
+            color: #64748b;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .cache-pill {
+            background: #f1f5f9;
+            color: #334155;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 11px;
+        }
+        @media (max-width: 520px) {
+            body {
+                padding: 12px 10px 28px;
+            }
+            .hub-header {
+                padding: 14px 16px;
+            }
+            .card {
+                padding: 14px 16px;
+            }
+            .card-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hub">
+        <div class="hub-header">
+            <div class="hub-header-text">
+                <h1>🧭 Панель баз и инструментов</h1>
+                <p>Быстрый переход в личный раздел, конструктор и общие базы</p>
+            </div>
+            <a class="btn-main-hub" href="../index.html" title="Вернуться в главный хаб">🧭 Хаб</a>
+        </div>
+
+        <div class="cards">
+            <a class="card" href="per/">
+                <div class="card-left">
+                    <div class="card-icon">🧑‍💼</div>
+                    <div>
+                        <div class="card-title">Личная база (per/)</div>
+                        <div class="card-desc">Основные и дополнительные базы, фильтры по разделам и поиск</div>
+                    </div>
+                </div>
+                <div class="card-arrow">→</div>
+            </a>
+
+            <a class="card" href="builder.html">
+                <div class="card-left">
+                    <div class="card-icon">🛠</div>
+                    <div>
+                        <div class="card-title">Конструктор баз</div>
+                        <div class="card-desc">Сопоставление по ident, экспорт в DOCX/JSON и пуш на GitHub</div>
+                    </div>
+                </div>
+                <div class="card-arrow">→</div>
+            </a>
+
+            <a class="card" href="shared/">
+                <div class="card-left">
+                    <div class="card-icon">🌐</div>
+                    <div>
+                        <div class="card-title">Общие базы (shared/)</div>
+                        <div class="card-desc">Страница общих баз для открытой ссылки без лишних инструментов</div>
+                    </div>
+                </div>
+                <div class="card-arrow">→</div>
+            </a>
+        </div>
+
+        <div class="hub-footer">
+            <span>Быстрый выход: <strong>Esc</strong> или двойной тап</span>
+            <span class="cache-pill" id="cacheStatus">Кэш: проверка...</span>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            try {
+                let cachedBases = 0;
+                for (let i = 0; i < localStorage.length; i++) {
+                    const k = localStorage.key(i) || '';
+                    if (k.startsWith('shared_exam_base_') || k.startsWith('per_exam_base_')) {
+                        cachedBases++;
+                    }
+                }
+                const el = document.getElementById('cacheStatus');
+                if (el) {
+                    el.textContent = cachedBases > 0 ? `В кэше баз: ${cachedBases}` : 'Кэш пуст';
+                }
+            } catch (e) {}
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                window.location.href = 'https://google.com';
+            }
+        });
+
+        let lastTap = 0;
+        document.addEventListener('touchend', (e) => {
+            const now = Date.now();
+            const tapLength = now - lastTap;
+            if (tapLength < 300 && tapLength > 0) {
+                window.location.href = 'https://google.com';
+                e.preventDefault();
+            }
+            lastTap = now;
+        });
+    </script>
+</body>
+</html>

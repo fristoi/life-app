@@ -1,0 +1,569 @@
+{
+  "updatedAt": "2026-12-18T11:07:09.314Z",
+  "activeTab": "history",
+  "bodyweight": "69.55",
+  "note": "",
+  "recoveryMode": false,
+  "workoutStartTime": null,
+  "workoutElapsedAccumSec": 0,
+  "sessionPaused": false,
+  "weights": {
+    "b3": "9 кг",
+    "b4": "9",
+    "b5": "9 кг",
+    "b6": "2 × 9 кг",
+    "a2": "14",
+    "a3": "20",
+    "a4": "11"
+  },
+  "completed": {},
+  "setsProgress": {},
+  "history": [
+    {
+      "id": 1797586091340,
+      "workoutType": "A",
+      "isRecovery": true,
+      "modeLabel": "Восстановительная",
+      "isoDate": "2026-12-18",
+      "date": "18.12.2026",
+      "time": "17:28",
+      "durationSec": 5343,
+      "duration": "1 ч 29 мин 03 сек",
+      "bodyweight": "69.40",
+      "note": "Проспал до обеда, и делал после завтрака",
+      "doneCount": 10,
+      "totalCount": 10,
+      "exercises": [
+        {
+          "id": "warm1",
+          "name": "Разминка (суставная / лёгкая активность)",
+          "weight": "—",
+          "weightNum": null,
+          "dual": false,
+          "done": true,
+          "setCount": 0,
+          "doneSets": 0
+        },
+        {
+          "id": "a1",
+          "name": "Подтягивания + негативы",
+          "weight": "Свой вес",
+          "weightNum": null,
+          "dual": false,
+          "done": true,
+          "setCount": 4,
+          "doneSets": 4
+        },
+        {
+          "id": "a2",
+          "name": "Тяга гантели (упор в стул)",
+          "weight": "14 кг",
+          "weightNum": 14,
+          "dual": false,
+          "done": true,
+          "setCount": 4,
+          "doneSets": 4
+        },
+        {
+          "id": "a3",
+          "name": "Ягодичный мостик",
+          "weight": "20 кг",
+          "weightNum": 20,
+          "dual": false,
+          "done": true,
+          "setCount": 4,
+          "doneSets": 4
+        },
+        {
+          "id": "a4",
+          "name": "Бицепс сидя (локоть в бедро)",
+          "weight": "11 кг",
+          "weightNum": 11,
+          "dual": false,
+          "done": true,
+          "setCount": 3,
+          "doneSets": 3
+        },
+        {
+          "id": "pos1",
+          "name": "Кошка-корова",
+          "weight": "—",
+          "weightNum": null,
+          "dual": false,
+          "done": true,
+          "setCount": 0,
+          "doneSets": 0
+        },
+        {
+          "id": "pos2",
+          "name": "Вакуум живота",
+          "weight": "—",
+          "weightNum": null,
+          "dual": false,
+          "done": true,
+          "setCount": 3,
+          "doneSets": 3
+        },
+        {
+          "id": "pos3",
+          "name": "Планка на прямых ногах",
+          "weight": "—",
+          "weightNum": null,
+          "dual": false,
+          "done": true,
+          "setCount": 3,
+          "doneSets": 3
+        },
+        {
+          "id": "pos4",
+          "name": "Растяжка паха стоя",
+          "weight": "—",
+          "weightNum": null,
+          "dual": false,
+          "done": true,
+          "setCount": 2,
+          "doneSets": 2
+        },
+        {
+          "id": "cool1",
+          "name": "Заминка: дорожка 10 мин",
+          "weight": "10 мин",
+          "weightNum": null,
+          "dual": false,
+          "done": true,
+          "setCount": 0,
+          "doneSets": 0
+        }
+      ]
+    },
+    {
+      "id": 1797418055639,
+      "workoutType": "B",
+      "isRecovery": true,
+      "modeLabel": "Восстановительная",
+      "date": "16.12.2026",
+      "time": "18:47",
+      "durationSec": 5603,
+      "duration": "1 ч 33 мин 23 сек",
+      "bodyweight": "69.55",
+      "note": "",
+      "doneCount": 15,
+      "totalCount": 15,
+      "exercises": [
+        {
+          "name": "Разминка (суставная / лёгкая активность)",
+          "weight": "—",
+          "done": true,
+          "setCount": 0,
+          "doneSets": 0
+        },
+        {
+          "name": "Приседания с гантелями",
+          "weight": "3 кг (кажд.)",
+          "done": true,
+          "setCount": 3,
+          "doneSets": 3
+        },
+        {
+          "name": "Стульчик у стены",
+          "weight": "—",
+          "done": true,
+          "setCount": 3,
+          "doneSets": 3
+        },
+        {
+          "name": "Отжимания классические (рюкзак)",
+          "weight": "9 кг",
+          "done": true,
+          "setCount": 4,
+          "doneSets": 4
+        },
+        {
+          "name": "Жим гантелей сидя",
+          "weight": "2 × 9 кг",
+          "done": true,
+          "setCount": 4,
+          "doneSets": 4
+        },
+        {
+          "name": "Отжимания узким хватом (рюкзак)",
+          "weight": "9 кг",
+          "done": true,
+          "setCount": 3,
+          "doneSets": 3
+        },
+        {
+          "name": "Подъём на носки стоя",
+          "weight": "2 × 9 кг",
+          "done": true,
+          "setCount": 3,
+          "doneSets": 3
+        },
+        {
+          "name": "Обратные скручивания",
+          "weight": "—",
+          "done": true,
+          "setCount": 3,
+          "doneSets": 3
+        },
+        {
+          "name": "Русские скручивания",
+          "weight": "—",
+          "done": true,
+          "setCount": 3,
+          "doneSets": 3
+        },
+        {
+          "name": "Велосипед",
+          "weight": "—",
+          "done": true,
+          "setCount": 3,
+          "doneSets": 3
+        },
+        {
+          "name": "Кошка-корова",
+          "weight": "—",
+          "done": true,
+          "setCount": 0,
+          "doneSets": 0
+        },
+        {
+          "name": "Вакуум живота",
+          "weight": "—",
+          "done": true,
+          "setCount": 3,
+          "doneSets": 3
+        },
+        {
+          "name": "Планка на прямых ногах",
+          "weight": "—",
+          "done": true,
+          "setCount": 3,
+          "doneSets": 3
+        },
+        {
+          "name": "Растяжка паха стоя",
+          "weight": "—",
+          "done": true,
+          "setCount": 2,
+          "doneSets": 2
+        },
+        {
+          "name": "Заминка: дорожка 10 мин",
+          "weight": "10 мин",
+          "done": true,
+          "setCount": 0,
+          "doneSets": 0
+        }
+      ]
+    },
+    {
+      "id": 1797421583425,
+      "entryKind": "weight_only",
+      "workoutType": "weight",
+      "isoDate": "2026-12-14",
+      "date": "14.12.2026",
+      "time": null,
+      "bodyweight": "69.45",
+      "note": "",
+      "exercises": []
+    },
+    {
+      "id": 1797421572851,
+      "entryKind": "weight_only",
+      "workoutType": "weight",
+      "isoDate": "2026-12-12",
+      "date": "12.12.2026",
+      "time": null,
+      "bodyweight": "69.35",
+      "note": "",
+      "exercises": []
+    },
+    {
+      "id": 1797421558416,
+      "entryKind": "weight_only",
+      "workoutType": "weight",
+      "isoDate": "2026-12-10",
+      "date": "10.12.2026",
+      "time": null,
+      "bodyweight": "69.35",
+      "note": "",
+      "exercises": []
+    },
+    {
+      "id": 1797421544504,
+      "entryKind": "weight_only",
+      "workoutType": "weight",
+      "isoDate": "2026-12-02",
+      "date": "02.12.2026",
+      "time": null,
+      "bodyweight": "69.65",
+      "note": "",
+      "exercises": []
+    },
+    {
+      "id": 1797421532379,
+      "entryKind": "weight_only",
+      "workoutType": "weight",
+      "isoDate": "2026-11-18",
+      "date": "18.11.2026",
+      "time": null,
+      "bodyweight": "70.30",
+      "note": "",
+      "exercises": []
+    },
+    {
+      "id": 1797421517155,
+      "entryKind": "weight_only",
+      "workoutType": "weight",
+      "isoDate": "2026-10-27",
+      "date": "27.10.2026",
+      "time": null,
+      "bodyweight": "70.80",
+      "note": "",
+      "exercises": []
+    },
+    {
+      "id": 1797421499653,
+      "entryKind": "weight_only",
+      "workoutType": "weight",
+      "isoDate": "2026-10-21",
+      "date": "21.10.2026",
+      "time": null,
+      "bodyweight": "70.05",
+      "note": "",
+      "exercises": []
+    },
+    {
+      "id": 1797421481693,
+      "entryKind": "weight_only",
+      "workoutType": "weight",
+      "isoDate": "2026-09-22",
+      "date": "22.09.2026",
+      "time": null,
+      "bodyweight": "70.65",
+      "note": "",
+      "exercises": []
+    },
+    {
+      "id": 1797421460104,
+      "entryKind": "weight_only",
+      "workoutType": "weight",
+      "isoDate": "2026-09-02",
+      "date": "02.09.2026",
+      "time": null,
+      "bodyweight": "70.95",
+      "note": "",
+      "exercises": []
+    },
+    {
+      "id": 1797421439274,
+      "entryKind": "weight_only",
+      "workoutType": "weight",
+      "isoDate": "2026-08-05",
+      "date": "05.08.2026",
+      "time": null,
+      "bodyweight": "69.5",
+      "note": "",
+      "exercises": []
+    },
+    {
+      "id": 1797421417035,
+      "entryKind": "weight_only",
+      "workoutType": "weight",
+      "isoDate": "2026-07-16",
+      "date": "16.07.2026",
+      "time": null,
+      "bodyweight": "68.5",
+      "note": "",
+      "exercises": []
+    },
+    {
+      "id": 1797421394817,
+      "entryKind": "weight_only",
+      "workoutType": "weight",
+      "isoDate": "2026-06-16",
+      "date": "16.06.2026",
+      "time": null,
+      "bodyweight": "67.6",
+      "note": "",
+      "exercises": []
+    },
+    {
+      "id": 1797421380923,
+      "entryKind": "weight_only",
+      "workoutType": "weight",
+      "isoDate": "2026-05-16",
+      "date": "16.05.2026",
+      "time": null,
+      "bodyweight": "68",
+      "note": "",
+      "exercises": []
+    },
+    {
+      "id": 1797421367167,
+      "entryKind": "weight_only",
+      "workoutType": "weight",
+      "isoDate": "2026-04-16",
+      "date": "16.04.2026",
+      "time": null,
+      "bodyweight": "67.8",
+      "note": "",
+      "exercises": []
+    },
+    {
+      "id": 1797421352785,
+      "entryKind": "weight_only",
+      "workoutType": "weight",
+      "isoDate": "2026-03-16",
+      "date": "16.03.2026",
+      "time": null,
+      "bodyweight": "65.8",
+      "note": "",
+      "exercises": []
+    },
+    {
+      "id": 1797421337473,
+      "entryKind": "weight_only",
+      "workoutType": "weight",
+      "isoDate": "2026-02-16",
+      "date": "16.02.2026",
+      "time": null,
+      "bodyweight": "65.6",
+      "note": "",
+      "exercises": []
+    },
+    {
+      "id": 1797421321872,
+      "entryKind": "weight_only",
+      "workoutType": "weight",
+      "isoDate": "2026-01-16",
+      "date": "16.01.2026",
+      "time": null,
+      "bodyweight": "64.4",
+      "note": "",
+      "exercises": []
+    },
+    {
+      "id": 1797421308439,
+      "entryKind": "weight_only",
+      "workoutType": "weight",
+      "isoDate": "2025-12-16",
+      "date": "16.12.2025",
+      "time": null,
+      "bodyweight": "66.9",
+      "note": "",
+      "exercises": []
+    },
+    {
+      "id": 1797421292470,
+      "entryKind": "weight_only",
+      "workoutType": "weight",
+      "isoDate": "2025-11-16",
+      "date": "16.11.2025",
+      "time": null,
+      "bodyweight": "64.8",
+      "note": "",
+      "exercises": []
+    },
+    {
+      "id": 1797421278390,
+      "entryKind": "weight_only",
+      "workoutType": "weight",
+      "isoDate": "2025-10-16",
+      "date": "16.10.2025",
+      "time": null,
+      "bodyweight": "64.2",
+      "note": "",
+      "exercises": []
+    },
+    {
+      "id": 1797421263736,
+      "entryKind": "weight_only",
+      "workoutType": "weight",
+      "isoDate": "2025-09-16",
+      "date": "16.09.2025",
+      "time": null,
+      "bodyweight": "65.3",
+      "note": "",
+      "exercises": []
+    },
+    {
+      "id": 1797421240665,
+      "entryKind": "weight_only",
+      "workoutType": "weight",
+      "isoDate": "2025-07-23",
+      "date": "23.07.2025",
+      "time": null,
+      "bodyweight": "61.9",
+      "note": "",
+      "exercises": []
+    },
+    {
+      "id": 1797421218148,
+      "entryKind": "weight_only",
+      "workoutType": "weight",
+      "isoDate": "2025-07-16",
+      "date": "16.07.2025",
+      "time": null,
+      "bodyweight": "63.1",
+      "note": "",
+      "exercises": []
+    },
+    {
+      "id": 1797421201141,
+      "entryKind": "weight_only",
+      "workoutType": "weight",
+      "isoDate": "2025-06-16",
+      "date": "16.06.2025",
+      "time": null,
+      "bodyweight": "65.4",
+      "note": "",
+      "exercises": []
+    },
+    {
+      "id": 1797421181986,
+      "entryKind": "weight_only",
+      "workoutType": "weight",
+      "isoDate": "2025-05-16",
+      "date": "16.05.2025",
+      "time": null,
+      "bodyweight": "65.2",
+      "note": "",
+      "exercises": []
+    },
+    {
+      "id": 1797421163464,
+      "entryKind": "weight_only",
+      "workoutType": "weight",
+      "isoDate": "2025-04-16",
+      "date": "16.04.2025",
+      "time": null,
+      "bodyweight": "65.4",
+      "note": "",
+      "exercises": []
+    },
+    {
+      "id": 1797421148887,
+      "entryKind": "weight_only",
+      "workoutType": "weight",
+      "isoDate": "2025-03-16",
+      "date": "16.03.2025",
+      "time": null,
+      "bodyweight": "63.1",
+      "note": "",
+      "exercises": []
+    },
+    {
+      "id": 1797421126833,
+      "entryKind": "weight_only",
+      "workoutType": "weight",
+      "isoDate": "2025-02-16",
+      "date": "16.02.2025",
+      "time": null,
+      "bodyweight": "62.2",
+      "note": "",
+      "exercises": []
+    }
+  ]
+}

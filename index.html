@@ -315,7 +315,7 @@
                 </div>
             </a>
 
-            <a class="module-card" href="sem/">
+            <a class="module-card" href="distil/">
                 <div class="module-top">
                     <div class="module-icon">🧪</div>
                     <div>
@@ -324,7 +324,7 @@
                     </div>
                 </div>
                 <div class="module-foot">
-                    <span class="module-path">sem/</span>
+                    <span class="module-path">distil/</span>
                     <span>Открыть →</span>
                 </div>
             </a>
@@ -445,9 +445,10 @@
                 }
             }
             const hasWorkout = !!localStorage.getItem('workout_history');
-            const hasSem = !!localStorage.getItem('homecraft_db_cache') || !!localStorage.getItem('sem_db_cache');
+            const hasDistil = !!localStorage.getItem('homecraft_db_cache') || !!localStorage.getItem('distil_db_cache') || !!localStorage.getItem('sem_db_cache');
+            const hasLogbook = !!localStorage.getItem('logbook_data_cache') || !!localStorage.getItem('bortj_data_cache');
             document.getElementById('cacheSummary').textContent =
-                `Локальный кэш: тренировок история ${hasWorkout ? 'есть' : 'пусто'} · перегон ${hasSem ? 'есть' : 'пусто'} · баз экзаменов ${examCached}`;
+                `Локальный кэш: тренировок история ${hasWorkout ? 'есть' : 'пусто'} · перегон ${hasDistil ? 'есть' : 'пусто'} · бортжурнал ${hasLogbook ? 'есть' : 'пусто'} · баз экзаменов ${examCached}`;
         }
 
         function syncModuleConfigs(cfg) {
@@ -474,17 +475,33 @@
                 token: cfg.token
             }));
 
-            let existingSemGh = {};
+            let existingDistilGh = {};
             try {
-                existingSemGh = JSON.parse(localStorage.getItem('sem_gh_config') || '{}') || {};
+                existingDistilGh = JSON.parse(localStorage.getItem('distil_gh_config') || localStorage.getItem('sem_gh_config') || '{}') || {};
             } catch (e) {}
 
-            localStorage.setItem('sem_gh_config', JSON.stringify({
-                ...existingSemGh,
+            const distilCfg = {
+                ...existingDistilGh,
                 owner: cfg.owner,
                 repo: cfg.repo,
                 branch: cfg.branch,
-                path: 'sem/data/homecraft-db.json',
+                path: 'distil/homecraft-db.json',
+                token: cfg.token
+            };
+            localStorage.setItem('distil_gh_config', JSON.stringify(distilCfg));
+            localStorage.setItem('sem_gh_config', JSON.stringify(distilCfg));
+
+            let existingLogbookGh = {};
+            try {
+                existingLogbookGh = JSON.parse(localStorage.getItem('logbook_gh_config') || '{}') || {};
+            } catch (e) {}
+
+            localStorage.setItem('logbook_gh_config', JSON.stringify({
+                ...existingLogbookGh,
+                owner: cfg.owner,
+                repo: cfg.repo,
+                branch: cfg.branch,
+                path: 'logbook/data.json',
                 token: cfg.token
             }));
 

@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Бортовой журнал</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --card: #171a21;
+      --card-2: #1e222b;
+      --text: #e6e9ef;
+      --muted: #9aa2b1;
+      --border: #2a2f3a;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --ok: #22c55e;
+      --warn: #eab308;
+      --danger: #ef4444;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding: 14px;
+    }
+    .container { max-width: 1020px; margin: 0 auto; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .header-nav { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .btn-back {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .btn-back:hover { border-color: var(--accent); }
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tab {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .btn:hover { border-color: #464e60; }
+    .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn.ok { background: #16a34a; color: #fff; border-color: #16a34a; }
+    .btn.small { padding: 5px 10px; font-size: 12px; }
+    .icon-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      border-radius: 6px;
+      padding: 2px 6px;
+      cursor: pointer;
+      font-size: 13px;
+      line-height: 1.2;
+    }
+    .icon-btn:hover { background: var(--card-2); color: var(--text); border-color: var(--border); }
+    .icon-btn.del:hover { color: #f87171; border-color: rgba(239, 68, 68, 0.4); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .car-title { margin: 0; font-size: 20px; }
+    .car-meta { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .stat {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .stat-label { font-size: 12px; color: var(--muted); }
+    .stat-val { font-size: 17px; font-weight: 700; margin-top: 2px; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .section-head h2 { margin: 0; font-size: 16px; }
+    .footer-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+    .search {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      margin-bottom: 14px;
+      background: var(--card);
+      color: var(--text);
+    }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      min-width: 360px;
+    }
+    th, td {
+      text-align: left;
+      padding: 8px 7px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th { color: var(--muted); font-weight: 600; font-size: 12px; }
+    td.num, th.num { text-align: right; white-space: nowrap; }
+    td.act, th.act { text-align: right; white-space: nowrap; width: 64px; }
+    tr.total-row td {
+      font-weight: 700;
+      border-bottom: none;
+      background: var(--accent-soft);
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+    }
+    .badge.ok { color: #4ade80; border-color: rgba(74, 222, 128, 0.35); }
+    .badge.warn { color: #facc15; border-color: rgba(250, 204, 21, 0.35); }
+    .badge.danger { color: #f87171; border-color: rgba(248, 113, 113, 0.35); }
+    .muted { color: var(--muted); font-size: 12px; }
+    .todo-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+    .todo-item:last-child { border-bottom: none; }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+    .to-pair {
+      display: grid;
+      grid-template-columns: 1.6fr 0.9fr;
+      gap: 6px;
+      grid-column: span 2;
+    }
+    .form-span-2 { grid-column: span 2; }
+    .edit-row-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 6px;
+      margin-top: 6px;
+    }
+    @media (max-width: 600px) {
+      .form-span-2, .to-pair { grid-column: span 1; }
+      .to-pair { grid-template-columns: 1fr; }
+    }
+    input, select {
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+      width: 100%;
+      background: var(--card-2);
+      color: var(--text);
+      color-scheme: dark;
+    }
+    input::placeholder { color: var(--muted); }
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      width: 100%;
+      max-width: 410px;
+    }
+    .modal h3 { margin: 0 0 10px; font-size: 17px; }
+    .modal label { display: block; font-size: 12px; color: var(--muted); margin: 8px 0 3px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+    .status { font-size: 12px; color: var(--muted); margin-top: 8px; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-nav">
+        <a class="btn-back" href="../index.html">← Хаб</a>
+        <div class="tabs" id="carTabs"></div>
+      </div>
+      <div style="display:flex; gap:6px; align-items:center;">
+        <button class="btn" id="settingsBtn">⚙ GitHub</button>
+        <button class="btn ok hidden" id="saveBtn">💾 Сохранить в GitHub</button>
+      </div>
+    </header>
+
+    <!-- Шапка машины и сводка -->
+    <div class="card">
+      <h1 class="car-title" id="carName">—</h1>
+      <p class="car-meta" id="carSubtitle"></p>
+      <p class="car-meta" id="carMeta"></p>
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-label">Последний пробег</div>
+          <div class="stat-val" id="statMileage">—</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Заказы (Итого)</div>
+          <div class="stat-val" id="statOrders">0 ₽</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Работы (Итого)</div>
+          <div class="stat-val" id="statWorks">0 ₽</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Следующее ТО</div>
+          <div class="stat-val" id="statNextSeason">—</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1. Регламентные нормы -->
+    <div class="card">
+      <div class="section-head">
+        <h2>Регламентные нормы и подсказки</h2>
+        <span class="muted" id="regHint">Ориентир по последнему ТО и актуальному пробегу</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Узел</th>
+              <th>Норма и объём</th>
+              <th>Интервал</th>
+              <th class="num">Остаток / Статус</th>
+            </tr>
+          </thead>
+          <tbody id="specsBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 2. Плановое ТО -->
+    <div class="card">
+      <div class="section-head">
+        <h2>Плановое ТО (Весеннее / Осеннее)</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Сезон / Дата</th>
+              <th>Элементы и цены</th>
+              <th class="num">Пробег</th>
+              <th class="num">Сумма ТО</th>
+            </tr>
+          </thead>
+          <tbody id="toBody"></tbody>
+        </table>
+      </div>
+      <div class="footer-actions">
+        <button class="btn small primary" onclick="toggleForm('toForm')">+ Записать ТО</button>
+      </div>
+      <form id="toForm" class="form-grid hidden" onsubmit="addTo(event)">
+        <select id="toSeason">
+          <option value="Весеннее">Весеннее ТО</option>
+          <option value="Осеннее">Осеннее ТО</option>
+        </select>
+        <input type="date" id="toDate" required />
+        <input type="text" id="toMileage" placeholder="Пробег ТО (напр. 245 048)" required />
+
+        <div class="to-pair">
+          <input type="text" id="toOil" placeholder="Масло (название / вязкость)" />
+          <input type="number" step="0.01" id="toOilCost" placeholder="Цена масла, ₽" />
+        </div>
+
+        <div class="to-pair">
+          <input type="text" id="toOilFilter" placeholder="Масляный фильтр / артикул" />
+          <input type="number" step="0.01" id="toOilFilterCost" placeholder="Цена масл. ф-ра, ₽" />
+        </div>
+
+        <div class="to-pair">
+          <input type="text" id="toFuelFilter" placeholder="Топливный фильтр / артикул" />
+          <input type="number" step="0.01" id="toFuelFilterCost" placeholder="Цена топл. ф-ра, ₽" />
+        </div>
+
+        <div class="to-pair">
+          <input type="text" id="toAirFilter" placeholder="Воздушный фильтр / артикул" />
+          <input type="number" step="0.01" id="toAirFilterCost" placeholder="Цена возд. ф-ра, ₽" />
+        </div>
+
+        <button class="btn ok form-span-2" type="submit">Сохранить ТО</button>
+      </form>
+    </div>
+
+    <!-- 3. To-Do -->
+    <div class="card">
+      <div class="section-head">
+        <h2>Что ещё надо сделать (To-Do)</h2>
+      </div>
+      <div id="todoList"></div>
+      <div class="footer-actions">
+        <button class="btn small" onclick="toggleForm('todoForm')">+ Задача</button>
+      </div>
+      <form id="todoForm" class="form-grid hidden" onsubmit="addTodo(event)">
+        <select id="tPrio">
+          <option value="🟡">🟡 Средний</option>
+          <option value="🔴">🔴 Срочно</option>
+          <option value="🟢">🟢 Не срочно</option>
+        </select>
+        <input type="text" id="tTask" class="form-span-2" placeholder="Описание задачи" required />
+        <button class="btn primary" type="submit">Добавить</button>
+      </form>
+    </div>
+
+    <input class="search" id="searchInput" type="search" placeholder="Поиск по работам и заказам..." />
+
+    <!-- 4. Сделанные работы -->
+    <div class="card">
+      <div class="section-head">
+        <h2>Сделанные работы</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Дата</th>
+              <th>Работа / Запчасть</th>
+              <th class="num">Пробег</th>
+              <th class="num">Стоимость</th>
+              <th class="act hidden" id="worksActHead"></th>
+            </tr>
+          </thead>
+          <tbody id="worksBody"></tbody>
+        </table>
+      </div>
+      <div class="footer-actions">
+        <button class="btn small" id="editWorksBtn" onclick="toggleEdit('works')">Изменить</button>
+        <button class="btn small primary" onclick="toggleForm('workForm')">+ Добавить работу</button>
+      </div>
+      <form id="workForm" class="form-grid hidden" onsubmit="addWork(event)">
+        <input type="date" id="wDate" required />
+        <input type="text" id="wItem" class="form-span-2" placeholder="Работа / Запчасть" required />
+        <input type="text" id="wMileage" placeholder="Пробег (напр. 245 500)" />
+        <input type="number" step="0.01" id="wCost" placeholder="Стоимость, ₽" />
+        <button class="btn primary" type="submit">Добавить</button>
+      </form>
+    </div>
+
+    <!-- 5. Заказы запчастей -->
+    <div class="card">
+      <div class="section-head">
+        <h2>Заказы запчастей</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Дата</th>
+              <th>Запчасть</th>
+              <th class="num">Стоимость</th>
+              <th class="act hidden" id="ordersActHead"></th>
+            </tr>
+          </thead>
+          <tbody id="ordersBody"></tbody>
+        </table>
+      </div>
+      <div class="footer-actions">
+        <button class="btn small" id="editOrdersBtn" onclick="toggleEdit('orders')">Изменить</button>
+        <button class="btn small primary" onclick="toggleForm('orderForm')">+ Добавить заказ</button>
+      </div>
+      <form id="orderForm" class="form-grid hidden" onsubmit="addOrder(event)">
+        <input type="date" id="oDate" required />
+        <input type="text" id="oItem" placeholder="Запчасть" required />
+        <input type="number" step="0.01" id="oCost" placeholder="Стоимость, ₽" required />
+        <button class="btn primary" type="submit">Добавить</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Модалка GitHub -->
+  <div class="modal-bg" id="settingsModal">
+    <div class="modal">
+      <h3>Настройки GitHub API</h3>
+      <label>Логин / владелец</label>
+      <input id="ghOwner" placeholder="fristoi" />
+      <label>Название репозитория</label>
+      <input id="ghRepo" placeholder="life-app" />
+      <label>Ветка</label>
+      <input id="ghBranch" value="main" />
+      <label>Путь к JSON в репозитории</label>
+      <input id="ghPath" value="logbook/data.json" />
+      <label>Общий GitHub Token (<code>hub_gh_token</code>)</label>
+      <input id="ghToken" type="password" placeholder="github_pat_... или ghp_..." />
+      <div class="status">Токен синхронизируется с общим ключом <code>hub_gh_token</code> и хранится в браузере (localStorage).</div>
+      <div class="modal-actions">
+        <button class="btn" onclick="closeSettings()">Закрыть</button>
+        <button class="btn primary" onclick="saveSettings()">Сохранить</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SHARED_TOKEN_KEY = 'hub_gh_token';
+    const HUB_CFG_KEY = 'life_app_hub_config';
+    const LOGBOOK_LOCAL_KEY = 'logbook_data_cache';
+
+    let db = { cars: {} };
+    let currentCar = 'atlas';
+    let dirty = false;
+    let editMode = { works: false, orders: false };
+    let editingRow = { section: null, index: null };
+
+    const parseKm = val => {
+      if (!val) return null;
+      const digits = String(val).replace(/\s+/g, '').replace(',', '.');
+      const num = Number(digits);
+      return Number.isFinite(num) && num > 0 ? num : null;
+    };
+
+    const fmtKm = n => n == null ? '—' : Math.round(n).toLocaleString('ru-RU') + ' км';
+
+    const fmtMoney = n => {
+      const val = Number(n) || 0;
+      return val.toLocaleString('ru-RU', { maximumFractionDigits: 2 }) + ' ₽';
+    };
+
+    const isoToShort = iso => {
+      if (!iso) return todayShort();
+      const [y, m, d] = iso.split('-');
+      return `${d}.${m}.${y.slice(-2)}`;
+    };
+
+    const shortToIso = short => {
+      if (!short) return todayIso();
+      const parts = String(short).split('.');
+      if (parts.length !== 3) return todayIso();
+      const [d, m, y] = parts;
+      const fullYear = y.length === 2 ? `20${y}` : y;
+      return `${fullYear}-${m.padStart(2, '0')}-${d.padStart(2, '0')}`;
+    };
+
+    const todayIso = () => {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    };
+
+    const todayShort = () => {
+      const d = new Date();
+      return `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getFullYear()).slice(-2)}`;
+    };
+
+    const getToTotal = r => {
+      if (typeof r.cost === 'number' && !('oilCost' in r) && !('oilFilterCost' in r)) {
+        return Number(r.cost) || 0;
+      }
+      return (Number(r.oilCost) || 0)
+        + (Number(r.oilFilterCost) || 0)
+        + (Number(r.fuelFilterCost) || 0)
+        + (Number(r.airFilterCost) || 0);
+    };
+
+    function persistLocalCache() {
+      try {
+        localStorage.setItem(LOGBOOK_LOCAL_KEY, JSON.stringify(db));
+      } catch (e) {}
+    }
+
+    function markDirty() {
+      dirty = true;
+      persistLocalCache();
+      document.getElementById('saveBtn').classList.remove('hidden');
+    }
+
+    function toggleForm(id) {
+      document.getElementById(id).classList.toggle('hidden');
+    }
+
+    function toggleEdit(section) {
+      editMode[section] = !editMode[section];
+      if (!editMode[section] && editingRow.section === section) {
+        editingRow = { section: null, index: null };
+      }
+      render();
+    }
+
+    function startRowEdit(section, index) {
+      editingRow = { section, index };
+      render();
+    }
+
+    function cancelRowEdit() {
+      editingRow = { section: null, index: null };
+      render();
+    }
+
+    function saveRowEdit(section, index) {
+      const car = db.cars[currentCar];
+      if (section === 'works') {
+        car.works[index] = {
+          ...car.works[index],
+          date: isoToShort(document.getElementById('edWDate').value),
+          item: document.getElementById('edWItem').value.trim(),
+          mileage: document.getElementById('edWMileage').value.trim(),
+          cost: Number(document.getElementById('edWCost').value) || 0
+        };
+      } else if (section === 'orders') {
+        car.orders[index] = {
+          ...car.orders[index],
+          date: isoToShort(document.getElementById('edODate').value),
+          item: document.getElementById('edOItem').value.trim(),
+          cost: Number(document.getElementById('edOCost').value) || 0
+        };
+      }
+      editingRow = { section: null, index: null };
+      markDirty();
+      render();
+    }
+
+    function deleteRow(section, index) {
+      db.cars[currentCar][section].splice(index, 1);
+      if (editingRow.section === section && editingRow.index === index) {
+        editingRow = { section: null, index: null };
+      }
+      markDirty();
+      render();
+    }
+
+    async function loadData() {
+      let cached = null;
+      try {
+        const raw = localStorage.getItem(LOGBOOK_LOCAL_KEY);
+        if (raw) cached = JSON.parse(raw);
+      } catch (e) {}
+
+      try {
+        const res = await fetch('./data.json?t=' + Date.now());
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        db = await res.json();
+        persistLocalCache();
+      } catch (e) {
+        if (cached && cached.cars) {
+          db = cached;
+        } else {
+          alert('Не удалось загрузить data.json. Проверьте, что файл лежит рядом с index.html.');
+          return;
+        }
+      }
+
+      const keys = Object.keys(db.cars || {});
+      if (keys.length && !db.cars[currentCar]) currentCar = keys[0];
+      render();
+    }
+
+    function getLatestMileages(car) {
+      const toList = car.to || [];
+      const worksList = car.works || [];
+
+      let lastToKm = null;
+      let lastToSeason = null;
+      for (let i = toList.length - 1; i >= 0; i--) {
+        const km = parseKm(toList[i].mileage);
+        if (km !== null) {
+          lastToKm = km;
+          lastToSeason = toList[i].season || null;
+          break;
+        }
+      }
+
+      let maxAnyKm = lastToKm;
+      worksList.forEach(w => {
+        const km = parseKm(w.mileage);
+        if (km !== null && (maxAnyKm === null || km > maxAnyKm)) {
+          maxAnyKm = km;
+        }
+      });
+
+      const nextSeason = lastToSeason === 'Весеннее' ? 'Осеннее' : 'Весеннее';
+      return { lastToKm, maxAnyKm, nextSeason };
+    }
+
+    function render() {
+      const tabsEl = document.getElementById('carTabs');
+      tabsEl.innerHTML = '';
+      Object.entries(db.cars).forEach(([key, car]) => {
+        const b = document.createElement('button');
+        b.className = 'tab' + (key === currentCar ? ' active' : '');
+        b.textContent = car.name;
+        b.onclick = () => {
+          currentCar = key;
+          editingRow = { section: null, index: null };
+          render();
+        };
+        tabsEl.appendChild(b);
+      });
+
+      const car = db.cars[currentCar];
+      if (!car) return;
+
+      document.getElementById('carName').textContent = car.name;
+      document.getElementById('carSubtitle').textContent = car.subtitle || '';
+      document.getElementById('carMeta').textContent = car.meta || '';
+
+      const ordersAll = car.orders || [];
+      const worksAll = car.works || [];
+      const toAll = car.to || [];
+      const specsAll = car.specs || [];
+      const todoAll = car.todo || [];
+
+      const ordersSum = ordersAll.reduce((s, r) => s + (Number(r.cost) || 0), 0);
+      const worksSum = worksAll.reduce((s, r) => s + (Number(r.cost) || 0), 0);
+      const toSum = toAll.reduce((s, r) => s + getToTotal(r), 0);
+
+      const { lastToKm, maxAnyKm, nextSeason } = getLatestMileages(car);
+
+      document.getElementById('statMileage').textContent = fmtKm(maxAnyKm);
+      document.getElementById('statOrders').textContent = fmtMoney(ordersSum);
+      document.getElementById('statWorks').textContent = fmtMoney(worksSum);
+      document.getElementById('statNextSeason').textContent = nextSeason;
+
+      document.getElementById('regHint').textContent = lastToKm != null
+        ? `Последнее ТО: ${fmtKm(lastToKm)} • Текущий пробег: ${fmtKm(maxAnyKm)}`
+        : 'Добавьте пробег в плановое ТО для расчёта остатка';
+
+      const specsBody = document.getElementById('specsBody');
+      specsBody.innerHTML = specsAll.length
+        ? specsAll.map(s => {
+            let badgeHtml = '<span class="badge">По регламенту</span>';
+            const baseKm = s.trackTo ? lastToKm : maxAnyKm;
+            if (s.intervalKm && baseKm != null) {
+              const left = (baseKm + s.intervalKm) - (maxAnyKm ?? baseKm);
+              if (left <= 0) {
+                badgeHtml = `<span class="badge danger">Просрочено на ${fmtKm(Math.abs(left))}</span>`;
+              } else if (left <= 1500) {
+                badgeHtml = `<span class="badge warn">Осталось ${fmtKm(left)}</span>`;
+              } else {
+                badgeHtml = `<span class="badge ok">Осталось ${fmtKm(left)}</span>`;
+              }
+            }
+            return `
+              <tr>
+                <td><strong>${s.node}</strong></td>
+                <td>${s.norm}</td>
+                <td>${s.interval}</td>
+                <td class="num">${badgeHtml}</td>
+              </tr>`;
+          }).join('')
+        : '<tr><td colspan="4" class="muted">Регламент пока не заполнен</td></tr>';
+
+      const toBody = document.getElementById('toBody');
+      toBody.innerHTML = toAll.length
+        ? toAll.map(r => {
+            const lines = [];
+            if (r.oil || r.oilCost > 0) lines.push(`Масло: ${r.oil || '—'}${r.oilCost > 0 ? ` (${fmtMoney(r.oilCost)})` : ''}`);
+            if (r.oilFilter || r.oilFilterCost > 0) lines.push(`Масл. ф-р: ${r.oilFilter || '—'}${r.oilFilterCost > 0 ? ` (${fmtMoney(r.oilFilterCost)})` : ''}`);
+            if (r.fuelFilter || r.fuelFilterCost > 0) lines.push(`Топл. ф-р: ${r.fuelFilter || '—'}${r.fuelFilterCost > 0 ? ` (${fmtMoney(r.fuelFilterCost)})` : ''}`);
+            if (r.airFilter || r.airFilterCost > 0) lines.push(`Возд. ф-р: ${r.airFilter || '—'}${r.airFilterCost > 0 ? ` (${fmtMoney(r.airFilterCost)})` : ''}`);
+            const totalRow = getToTotal(r);
+            const seasonTag = r.season ? `<span class="badge">${r.season}</span> ` : '';
+            return `
+              <tr>
+                <td>${seasonTag}<div>${r.date}</div></td>
+                <td>${lines.length ? lines.join('<br>') : '—'}</td>
+                <td class="num">${r.mileage || '—'}</td>
+                <td class="num">${totalRow > 0 ? fmtMoney(totalRow) : '—'}</td>
+              </tr>`;
+          }).join('') + `<tr class="total-row"><td colspan="3">Итого</td><td class="num">${fmtMoney(toSum)}</td></tr>`
+        : '<tr><td colspan="4" class="muted">Записей планового ТО пока нет</td></tr>';
+
+      const todoList = document.getElementById('todoList');
+      todoList.innerHTML = todoAll.length
+        ? todoAll.map((t, i) => `
+          <div class="todo-item">
+            <span>${t.priority} ${t.task}</span>
+            <button class="btn small ok" onclick="completeTodo(${i})">Готово</button>
+          </div>`).join('')
+        : '<div class="muted">Открытых задач нет.</div>';
+
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const match = text => !q || String(text).toLowerCase().includes(q);
+
+      const editWorksBtn = document.getElementById('editWorksBtn');
+      editWorksBtn.textContent = editMode.works ? 'Готово' : 'Изменить';
+      editWorksBtn.classList.toggle('ok', editMode.works);
+      document.getElementById('worksActHead').classList.toggle('hidden', !editMode.works);
+
+      const editOrdersBtn = document.getElementById('editOrdersBtn');
+      editOrdersBtn.textContent = editMode.orders ? 'Готово' : 'Изменить';
+      editOrdersBtn.classList.toggle('ok', editMode.orders);
+      document.getElementById('ordersActHead').classList.toggle('hidden', !editMode.orders);
+
+      const worksBody = document.getElementById('worksBody');
+      const worksRowsHtml = worksAll
+        .map((r, idx) => ({ r, idx }))
+        .filter(({ r }) => match(r.item) || match(r.date) || match(r.mileage))
+        .map(({ r, idx }) => {
+          if (editMode.works && editingRow.section === 'works' && editingRow.index === idx) {
+            return `
+              <tr>
+                <td colspan="${editMode.works ? 5 : 4}">
+                  <div class="edit-row-grid">
+                    <input type="date" id="edWDate" value="${shortToIso(r.date)}" />
+                    <input type="text" id="edWItem" value="${r.item.replace(/"/g, '&quot;')}" />
+                    <input type="text" id="edWMileage" value="${r.mileage || ''}" placeholder="Пробег" />
+                    <input type="number" step="0.01" id="edWCost" value="${r.cost || 0}" placeholder="Стоимость" />
+                  </div>
+                  <div style="display:flex; gap:6px; justify-content:flex-end; margin-top:6px;">
+                    <button class="btn small" onclick="cancelRowEdit()">Отмена</button>
+                    <button class="btn small ok" onclick="saveRowEdit('works', ${idx})">Сохранить</button>
+                  </div>
+                </td>
+              </tr>`;
+          }
+          const costCell = r.note ? `${fmtMoney(r.cost)} <div class="muted">${r.note}</div>` : (r.cost > 0 ? fmtMoney(r.cost) : '—');
+          const actTd = editMode.works
+            ? `<td class="act">
+                <button class="icon-btn" title="Редактировать" onclick="startRowEdit('works', ${idx})">✏️</button>
+                <button class="icon-btn del" title="Удалить" onclick="deleteRow('works', ${idx})">✕</button>
+              </td>`
+            : '';
+          return `
+            <tr>
+              <td>${r.date}</td>
+              <td>${r.item}</td>
+              <td class="num">${r.mileage || '—'}</td>
+              <td class="num">${costCell}</td>
+              ${actTd}
+            </tr>`;
+        }).join('');
+      const worksTotalSpan = editMode.works ? 4 : 3;
+      const worksTotalExtra = editMode.works ? '<td></td>' : '';
+      worksBody.innerHTML = worksRowsHtml + `<tr class="total-row"><td colspan="${worksTotalSpan}">Итого</td><td class="num">${fmtMoney(worksSum)}</td>${worksTotalExtra}</tr>`;
+
+      const ordersBody = document.getElementById('ordersBody');
+      const ordersRowsHtml = ordersAll
+        .map((r, idx) => ({ r, idx }))
+        .filter(({ r }) => match(r.item) || match(r.date))
+        .map(({ r, idx }) => {
+          if (editMode.orders && editingRow.section === 'orders' && editingRow.index === idx) {
+            return `
+              <tr>
+                <td colspan="${editMode.orders ? 4 : 3}">
+                  <div class="edit-row-grid">
+                    <input type="date" id="edODate" value="${shortToIso(r.date)}" />
+                    <input type="text" id="edOItem" value="${r.item.replace(/"/g, '&quot;')}" />
+                    <input type="number" step="0.01" id="edOCost" value="${r.cost || 0}" placeholder="Стоимость" />
+                  </div>
+                  <div style="display:flex; gap:6px; justify-content:flex-end; margin-top:6px;">
+                    <button class="btn small" onclick="cancelRowEdit()">Отмена</button>
+                    <button class="btn small ok" onclick="saveRowEdit('orders', ${idx})">Сохранить</button>
+                  </div>
+                </td>
+              </tr>`;
+          }
+          const actTd = editMode.orders
+            ? `<td class="act">
+                <button class="icon-btn" title="Редактировать" onclick="startRowEdit('orders', ${idx})">✏️</button>
+                <button class="icon-btn del" title="Удалить" onclick="deleteRow('orders', ${idx})">✕</button>
+              </td>`
+            : '';
+          return `
+            <tr>
+              <td>${r.date}</td>
+              <td>${r.item}</td>
+              <td class="num">${fmtMoney(r.cost)}</td>
+              ${actTd}
+            </tr>`;
+        }).join('');
+      const ordersTotalSpan = editMode.orders ? 3 : 2;
+      const ordersTotalExtra = editMode.orders ? '<td></td>' : '';
+      ordersBody.innerHTML = ordersRowsHtml + `<tr class="total-row"><td colspan="${ordersTotalSpan}">Итого</td><td class="num">${fmtMoney(ordersSum)}</td>${ordersTotalExtra}</tr>`;
+    }
+
+    function addTo(e) {
+      e.preventDefault();
+      db.cars[currentCar].to.push({
+        season: document.getElementById('toSeason').value,
+        date: isoToShort(document.getElementById('toDate').value),
+        mileage: document.getElementById('toMileage').value.trim(),
+        oil: document.getElementById('toOil').value.trim(),
+        oilCost: Number(document.getElementById('toOilCost').value) || 0,
+        oilFilter: document.getElementById('toOilFilter').value.trim(),
+        oilFilterCost: Number(document.getElementById('toOilFilterCost').value) || 0,
+        fuelFilter: document.getElementById('toFuelFilter').value.trim(),
+        fuelFilterCost: Number(document.getElementById('toFuelFilterCost').value) || 0,
+        airFilter: document.getElementById('toAirFilter').value.trim(),
+        airFilterCost: Number(document.getElementById('toAirFilterCost').value) || 0
+      });
+      e.target.reset();
+      document.getElementById('toDate').value = todayIso();
+      markDirty();
+      render();
+    }
+
+    function addOrder(e) {
+      e.preventDefault();
+      db.cars[currentCar].orders.push({
+        date: isoToShort(document.getElementById('oDate').value),
+        item: document.getElementById('oItem').value.trim(),
+        cost: Number(document.getElementById('oCost').value) || 0
+      });
+      e.target.reset();
+      document.getElementById('oDate').value = todayIso();
+      markDirty();
+      render();
+    }
+
+    function addWork(e) {
+      e.preventDefault();
+      db.cars[currentCar].works.push({
+        date: isoToShort(document.getElementById('wDate').value),
+        item: document.getElementById('wItem').value.trim(),
+        mileage: document.getElementById('wMileage').value.trim(),
+        cost: Number(document.getElementById('wCost').value) || 0,
+        note: ''
+      });
+      e.target.reset();
+      document.getElementById('wDate').value = todayIso();
+      markDirty();
+      render();
+    }
+
+    function addTodo(e) {
+      e.preventDefault();
+      db.cars[currentCar].todo.push({
+        priority: document.getElementById('tPrio').value,
+        task: document.getElementById('tTask').value.trim()
+      });
+      e.target.reset();
+      markDirty();
+      render();
+    }
+
+    function completeTodo(idx) {
+      const [done] = db.cars[currentCar].todo.splice(idx, 1);
+      if (done) {
+        db.cars[currentCar].works.push({
+          date: todayShort(),
+          item: done.task,
+          mileage: '',
+          cost: 0,
+          note: ''
+        });
+        markDirty();
+        render();
+      }
+    }
+
+    // GitHub API + синхронизация с общим хабом
+    const getCfg = () => {
+      let saved = {};
+      try {
+        saved = JSON.parse(localStorage.getItem('gh_log_cfg') || '{}') || {};
+      } catch (e) {}
+      let hubCfg = {};
+      try {
+        hubCfg = JSON.parse(localStorage.getItem(HUB_CFG_KEY) || '{}') || {};
+      } catch (e) {}
+      const sharedToken = (localStorage.getItem(SHARED_TOKEN_KEY) || '').trim();
+      const token = sharedToken || (saved.token || '').trim();
+      if (token && !sharedToken) {
+        localStorage.setItem(SHARED_TOKEN_KEY, token);
+      }
+      return {
+        owner: (saved.owner || hubCfg.owner || 'fristoi').trim(),
+        repo: (saved.repo || hubCfg.repo || 'life-app').trim(),
+        branch: (saved.branch || hubCfg.branch || 'main').trim(),
+        path: (saved.path || 'logbook/data.json').trim().replace(/^\/+/, ''),
+        token
+      };
+    };
+
+    function openSettings() {
+      const c = getCfg();
+      document.getElementById('ghOwner').value = c.owner || 'fristoi';
+      document.getElementById('ghRepo').value = c.repo || 'life-app';
+      document.getElementById('ghBranch').value = c.branch || 'main';
+      document.getElementById('ghPath').value = c.path || 'logbook/data.json';
+      document.getElementById('ghToken').value = c.token || '';
+      document.getElementById('settingsModal').classList.add('open');
+    }
+
+    function closeSettings() {
+      document.getElementById('settingsModal').classList.remove('open');
+    }
+
+    function saveSettings() {
+      const token = document.getElementById('ghToken').value.trim();
+      const cfg = {
+        owner: document.getElementById('ghOwner').value.trim() || 'fristoi',
+        repo: document.getElementById('ghRepo').value.trim() || 'life-app',
+        branch: document.getElementById('ghBranch').value.trim() || 'main',
+        path: (document.getElementById('ghPath').value.trim() || 'logbook/data.json').replace(/^\/+/, ''),
+        token
+      };
+      if (token) {
+        localStorage.setItem(SHARED_TOKEN_KEY, token);
+      }
+      localStorage.setItem('gh_log_cfg', JSON.stringify(cfg));
+      localStorage.setItem('logbook_gh_config', JSON.stringify(cfg));
+      closeSettings();
+    }
+
+    async function saveToGitHub() {
+      const cfg = getCfg();
+      if (!cfg.owner || !cfg.repo || !cfg.token) {
+        openSettings();
+        return;
+      }
+      const btn = document.getElementById('saveBtn');
+      btn.textContent = 'Сохранение...';
+      btn.disabled = true;
+      try {
+        const cleanPath = (cfg.path || 'logbook/data.json').split('/').map(encodeURIComponent).join('/');
+        const url = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${cleanPath}`;
+        const headers = {
+          'Authorization': `Bearer ${cfg.token}`,
+          'Accept': 'application/vnd.github+json'
+        };
+        const getRes = await fetch(`${url}?ref=${encodeURIComponent(cfg.branch)}`, { headers });
+        let sha = '';
+        if (getRes.ok) {
+          const info = await getRes.json();
+          sha = info.sha || '';
+        } else if (getRes.status !== 404) {
+          throw new Error(`Не удалось прочитать ${cfg.path} с GitHub (HTTP ${getRes.status})`);
+        }
+
+        const bytes = new TextEncoder().encode(JSON.stringify(db, null, 2));
+        let bin = '';
+        bytes.forEach(b => { bin += String.fromCharCode(b); });
+        const content = btoa(bin);
+
+        const body = {
+          message: `Обновление бортжурнала (${todayShort()})`,
+          content,
+          branch: cfg.branch
+        };
+        if (sha) body.sha = sha;
+
+        const putRes = await fetch(url, {
+          method: 'PUT',
+          headers: { ...headers, 'Content-Type': 'application/json' },
+          body: JSON.stringify(body)
+        });
+        if (!putRes.ok) throw new Error('Ошибка записи. Проверьте права токена (Contents: Read & write).');
+        dirty = false;
+        persistLocalCache();
+        btn.classList.add('hidden');
+        alert(`Успешно сохранено в GitHub (${cfg.path})!`);
+      } catch (e) {
+        alert(e.message);
+      } finally {
+        btn.textContent = '💾 Сохранить в GitHub';
+        btn.disabled = false;
+      }
+    }
+
+    document.getElementById('settingsBtn').onclick = openSettings;
+    document.getElementById('saveBtn').onclick = saveToGitHub;
+    document.getElementById('searchInput').oninput = render;
+    document.getElementById('toDate').value = todayIso();
+    document.getElementById('oDate').value = todayIso();
+    document.getElementById('wDate').value = todayIso();
+
+    loadData();
+  </script>
+</body>
+</html>
