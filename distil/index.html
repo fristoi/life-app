@@ -412,6 +412,7 @@
     <div class="field">
       <label class="lbl">Путь к JSON-файлу в репозитории</label>
       <input type="text" id="ghPath" placeholder="distil/homecraft-db.json" value="distil/homecraft-db.json">
+      <div class="hint">Файл рядом с <code>index.html</code> в папке <code>distil/</code>: <code>distil/homecraft-db.json</code>.</div>
     </div>
     <div class="field">
       <label class="lbl">Ветка (branch, по умолчанию main)</label>
@@ -460,6 +461,7 @@ const STEPS = {
   ]
 };
 
+const DEFAULT_GH_PATH = 'distil/homecraft-db.json';
 const LOCAL_KEY = 'homecraft_github_journal_v1';
 const SHARED_TOKEN_KEY = 'hub_gh_token';
 const HUB_CFG_KEY = 'life_app_hub_config';
@@ -476,10 +478,20 @@ let ghConfig = {
   token: '',
   owner: 'fristoi',
   repo: 'life-app',
-  path: 'distil/homecraft-db.json',
+  path: DEFAULT_GH_PATH,
   branch: 'main',
   fileSha: ''
 };
+
+function normalizeDistilPath(p) {
+  const clean = String(p || '').trim().replace(/^\/+/, '');
+  if (!clean) return DEFAULT_GH_PATH;
+  if (clean.startsWith('data/')) {
+    const fileOnly = clean.slice('data/'.length).replace(/^\/+/, '');
+    return fileOnly ? `distil/${fileOnly}` : DEFAULT_GH_PATH;
+  }
+  return clean;
+}
 
 function syncTokenWithHub(tokenValue) {
   const clean = (tokenValue || '').trim();
@@ -498,7 +510,7 @@ function hydrateGhConfigFromHub() {
   if (!ghConfig.owner) ghConfig.owner = (hubCfg.owner || 'fristoi').trim();
   if (!ghConfig.repo) ghConfig.repo = (hubCfg.repo || 'life-app').trim();
   if (!ghConfig.branch) ghConfig.branch = (hubCfg.branch || 'main').trim();
-  if (!ghConfig.path) ghConfig.path = 'distil/homecraft-db.json';
+  ghConfig.path = normalizeDistilPath(ghConfig.path);
 
   if (sharedToken) {
     ghConfig.token = sharedToken;
@@ -529,7 +541,7 @@ function openSettings() {
   document.getElementById('ghToken').value = ghConfig.token || '';
   document.getElementById('ghOwner').value = ghConfig.owner || 'fristoi';
   document.getElementById('ghRepo').value = ghConfig.repo || 'life-app';
-  document.getElementById('ghPath').value = ghConfig.path || 'distil/homecraft-db.json';
+  document.getElementById('ghPath').value = ghConfig.path || DEFAULT_GH_PATH;
   document.getElementById('ghBranch').value = ghConfig.branch || 'main';
   document.getElementById('settingsModal').classList.add('open');
 }
@@ -542,7 +554,7 @@ async function saveSettingsAndSync() {
   ghConfig.token = document.getElementById('ghToken').value.trim();
   ghConfig.owner = document.getElementById('ghOwner').value.trim() || 'fristoi';
   ghConfig.repo = document.getElementById('ghRepo').value.trim() || 'life-app';
-  ghConfig.path = (document.getElementById('ghPath').value.trim() || 'distil/homecraft-db.json').replace(/^\/+/, '');
+  ghConfig.path = normalizeDistilPath(document.getElementById('ghPath').value);
   ghConfig.branch = document.getElementById('ghBranch').value.trim() || 'main';
   syncTokenWithHub(ghConfig.token);
   saveLocal();
@@ -587,6 +599,7 @@ function loadLocal() {
     }
   } catch (e) {}
   hydrateGhConfigFromHub();
+  saveLocal();
   applyDataToInputs();
 }
 
